@@ -6,7 +6,7 @@ not: |-
   E-commerce sites have no online card payment; orders are taken via WhatsApp or bank transfer.
 paketler:
   - ad: Starter
-    fiyat: 1,500 TL
+    fiyat: 3,500 TL
     fiyat_notu: One-time
     aciklama: A one-page website for new businesses and individuals.
     maddeler:
@@ -15,7 +15,7 @@ paketler:
       - Contact form
       - Fast-loading page
   - ad: Professional
-    fiyat: 3,500 TL
+    fiyat: 5,500 TL
     fiyat_notu: One-time
     aciklama: A multi-page website tailored to you, for companies and businesses.
     maddeler:
@@ -24,7 +24,7 @@ paketler:
       - Content editing panel
       - Basic search engine (SEO) setup
   - ad: Premium
-    fiyat: 5,000 TL
+    fiyat: 7,500 TL
     fiyat_notu: One-time
     aciklama: For an e-commerce site or a more comprehensive website.
     maddeler:

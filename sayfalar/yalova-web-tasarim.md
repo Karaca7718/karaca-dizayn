@@ -5,7 +5,7 @@ sira: 7
 ilgili: [/restoran-kafe-web-sitesi/, /kucuk-isletme-web-sitesi/, /bursa-web-tasarim/]
 permalink: /yalova-web-tasarim/
 sehir: Yalova
-guncelleme: 2026-12-25
+guncelleme: 2026-12-26
 title: Yalova web tasarım
 seo_baslik: Yalova Web Tasarım, İşletmenize Özel Site
 kisa_ad: Yalova web tasarım

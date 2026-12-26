@@ -4,7 +4,7 @@ lang: tr
 sira: 3
 ilgili: [/kucuk-isletme-web-sitesi/, /web-sitesi-bakim/, /yalova-web-tasarim/]
 permalink: /restoran-kafe-web-sitesi/
-guncelleme: 2026-12-25
+guncelleme: 2026-12-26
 title: Restoran ve kafe web sitesi tasarımı
 seo_baslik: Restoran ve Kafe Web Sitesi Tasarımı
 kisa_ad: Restoran ve kafe web sitesi
