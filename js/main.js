@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupHesap();
   setupHiz();
   setupTelefon();
-  setupKontrol(); setupEkranDisiDurdur();
+  setupKontrol(); setupEkranDisiDurdur(); setupSerit();
   setupAltCubuk();
 
   const year = document.querySelector('[data-year]');
@@ -1267,6 +1267,41 @@ function setupEkranDisiDurdur() {
     girdiler.forEach((g) => g.target.classList.toggle('is-durdu', !g.isIntersecting));
   }, { rootMargin: '100px 0px' });
   ogeler.forEach((o) => io.observe(o));
+}
+
+// ============ Teknolojiler şeridi: pürüzsüz kayma ============
+// Şerit her karede ekranın tam pikseli kadar ilerler; küsuratlı ilerlerse yazılar bulanıp netleşir ve titrer gibi görünür.
+// Fareyle üstüne gelince bir anda değil, yavaşlayarak durur; çekilince yumuşakça hızlanır.
+function setupSerit() {
+  const HIZ = 58; // saniyede yaklaşık piksel
+  document.querySelectorAll('.marquee:not(.marquee--static)').forEach((serit) => {
+    const yol = serit.querySelector('.marquee__track');
+    const anim = yol && yol.getAnimations ? yol.getAnimations()[0] : null;
+    if (!anim) return;
+    const ayarla = () => {
+      const dpr = window.devicePixelRatio || 1, hiz = Math.max(1, Math.round(HIZ * dpr / 60)) * 60 / dpr;
+      const eski = anim.effect.getTiming().duration, yeni = yol.getBoundingClientRect().width / 2 / hiz * 1000;
+      if (!yeni || Math.abs(yeni - eski) < 1) return;
+      const oran = ((anim.currentTime || 0) % eski) / eski; // yer değişmesin
+      anim.effect.updateTiming({ duration: yeni }); anim.currentTime = oran * yeni;
+    };
+    ayarla();
+    if ('ResizeObserver' in window) new ResizeObserver(ayarla).observe(yol);
+    window.addEventListener('resize', ayarla, { passive: true });
+
+    if (!window.matchMedia('(hover: hover)').matches) return;
+    let kare = 0;
+    const git = (hedef) => {
+      cancelAnimationFrame(kare); const bas = anim.playbackRate, t0 = performance.now();
+      const adim = (t) => {
+        const k = Math.min(1, Math.max(0, (t - t0) / 600)); anim.playbackRate = bas + (hedef - bas) * (1 - (1 - k) ** 3);
+        if (k < 1) kare = requestAnimationFrame(adim);
+      };
+      kare = requestAnimationFrame(adim);
+    };
+    serit.addEventListener('pointerenter', () => git(0));
+    serit.addEventListener('pointerleave', () => git(1));
+  });
 }
 
 // ============ Ücretsiz site kontrolü ============

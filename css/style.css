@@ -654,8 +654,9 @@ body::before {
 .marquee__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .6; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .marquee__track { animation: marquee 48s linear infinite; }
-  .marquee:hover .marquee__track { animation-play-state: paused; }
+  /* Hızı ve fareyle üstüne gelince yavaşlamayı js/main.js (setupSerit) ayarlar */
+  .marquee__track { animation: marquee 48s linear infinite; will-change: transform; }
+  html:not(.js) .marquee:hover .marquee__track { animation-play-state: paused; }
 }
 @media (prefers-reduced-motion: reduce) {
   .marquee { -webkit-mask-image: none; mask-image: none; }
