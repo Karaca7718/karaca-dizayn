@@ -1270,16 +1270,17 @@ function setupEkranDisiDurdur() {
 }
 
 // ============ Teknolojiler şeridi: pürüzsüz kayma ============
-// Şerit her karede ekranın tam pikseli kadar ilerler; küsuratlı ilerlerse yazılar bulanıp netleşir ve titrer gibi görünür.
+// Şerit her karede ekran pikselinin tam üçte birleriyle ilerler (ör. 1⅓). Rastgele küsuratta (ör. 0,96) yazılar
+// yavaş yavaş bulanıp netleşir ve titrer gibi görünür; düzenli adımda bu döngü gözün seçemeyeceği kadar hızlıdır.
 // Fareyle üstüne gelince bir anda değil, yavaşlayarak durur; çekilince yumuşakça hızlanır.
 function setupSerit() {
-  const HIZ = 58; // saniyede yaklaşık piksel
+  const HIZ = 80; // saniyede yaklaşık piksel
   document.querySelectorAll('.marquee:not(.marquee--static)').forEach((serit) => {
     const yol = serit.querySelector('.marquee__track');
     const anim = yol && yol.getAnimations ? yol.getAnimations()[0] : null;
     if (!anim) return;
     const ayarla = () => {
-      const dpr = window.devicePixelRatio || 1, hiz = Math.max(1, Math.round(HIZ * dpr / 60)) * 60 / dpr;
+      const dpr = window.devicePixelRatio || 1, hiz = Math.max(1, Math.round(HIZ * dpr / 20) / 3) * 60 / dpr;
       const eski = anim.effect.getTiming().duration, yeni = yol.getBoundingClientRect().width / 2 / hiz * 1000;
       if (!yeni || Math.abs(yeni - eski) < 1) return;
       const oran = ((anim.currentTime || 0) % eski) / eski; // yer değişmesin
