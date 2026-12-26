@@ -73,6 +73,7 @@ tr:
       - { ad: Kuaför, ornek: Tutam, ek: kuafor, adres: karacadesign.vercel.app, link: /ornekler/tutam/, gezin: Kuaför örneğini gezin, menu: [Hizmetler, Renkler, Adres], dugme: Randevu alın, yazi: "Kesim, boya, fön. Gününüzü ve saatinizi siz seçin." }
       - { ad: Berber, ornek: Perdah, ek: berber, adres: karacadesign.vercel.app, link: /ornekler/perdah/, gezin: Berber örneğini gezin, menu: [Tarife, Kaç numara?, Adres], dugme: Randevu alın, yazi: "Köpüğü siz alın, gerisini ustaya bırakın." }
       - { ad: Restoran, ornek: Sini, ek: restoran, adres: karacadesign.vercel.app, link: /ornekler/sini/, gezin: Restoran örneğini gezin, menu: [Menü, Günün yemeği, Adres], dugme: Masa ayırtın, yazi: "Tabaklar ortaya, sofra hepinize." }
+      - { ad: Portföy, ornek: Nur Fanus, ek: portfoy, adres: karacadesign.vercel.app, link: /ornekler/fanus/, gezin: Portföy örneğini gezin, menu: [İşler, Hakkımda, İletişim], dugme: Bana yazın, yazi: "Seçtiğim işler ve arkasındaki hikâyeler." }
   teknolojiler: Kullandığımız teknolojiler
   proje_etiketleri: Proje etiketleri
   hakkimda_baslik: Hakkımızda
@@ -337,6 +338,7 @@ en:
       - { ad: Salon, ornek: Tutam, ek: salon, adres: karacadesign.vercel.app, link: /ornekler/tutam/, gezin: Explore the salon sample, menu: [Services, Colours, Find us], dugme: Book a visit, yazi: "Cut, colour, blow-dry. You pick the day and time." }
       - { ad: Barber, ornek: Perdah, ek: barber, adres: karacadesign.vercel.app, link: /ornekler/perdah/, gezin: Explore the barber sample, menu: [Prices, Which number?, Find us], dugme: Book a chair, yazi: "Shave off the foam, leave the rest to us." }
       - { ad: Restaurant, ornek: Sini, ek: restaurant, adres: karacadesign.vercel.app, link: /ornekler/sini/, gezin: Explore the restaurant sample, menu: [Menu, Dish of the day, Find us], dugme: Book a table, yazi: "Dishes in the middle, a table for everyone." }
+      - { ad: Portfolio, ornek: Nur Fanus, ek: portfolio, adres: karacadesign.vercel.app, link: /ornekler/fanus/, gezin: Explore the portfolio sample, menu: [Work, About, Contact], dugme: Write to me, yazi: "Selected work and the story behind it." }
   teknolojiler: Technologies we use
   proje_etiketleri: Project tags
   hakkimda_baslik: About us
