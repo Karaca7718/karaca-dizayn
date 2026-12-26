@@ -655,7 +655,7 @@ body::before {
 
 @media (prefers-reduced-motion: no-preference) {
   /* Hızı ve fareyle üstüne gelince yavaşlamayı js/main.js (setupSerit) ayarlar */
-  .marquee__track { animation: marquee 48s linear infinite; will-change: transform; }
+  .marquee__track { animation: marquee var(--serit-sure, 48s) linear infinite; will-change: transform; }
   html:not(.js) .marquee:hover .marquee__track { animation-play-state: paused; }
 }
 @media (prefers-reduced-motion: reduce) {

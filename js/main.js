@@ -1283,18 +1283,25 @@ function setupSerit() {
       const eski = anim.effect.getTiming().duration, yeni = yol.getBoundingClientRect().width / 2 / hiz * 1000;
       if (!yeni || Math.abs(yeni - eski) < 1) return;
       const oran = ((anim.currentTime || 0) % eski) / eski; // yer değişmesin
-      anim.effect.updateTiming({ duration: yeni }); anim.currentTime = oran * yeni;
+      // süre CSS'ten verilir: animasyon nesnesine yazılınca durdurup başlatırken şerit ileri sıçrıyordu
+      yol.style.setProperty('--serit-sure', `${yeni.toFixed(2)}ms`);
+      anim.currentTime = oran * anim.effect.getComputedTiming().duration;
     };
     ayarla();
     if ('ResizeObserver' in window) new ResizeObserver(ayarla).observe(yol);
     window.addEventListener('resize', ayarla, { passive: true });
 
     if (!window.matchMedia('(hover: hover)').matches) return;
-    let kare = 0;
+    // Yavaşlarken konum her karede elle ilerletilir: tarayıcı, hızı sürekli değiştirilen animasyonu yerinde donduruyor.
+    let kare = 0, oran = 1;
     const git = (hedef) => {
-      cancelAnimationFrame(kare); const bas = anim.playbackRate, t0 = performance.now();
+      cancelAnimationFrame(kare); const bas = oran, t0 = performance.now(); let once = t0;
+      anim.playbackRate = 0;
       const adim = (t) => {
-        const k = Math.min(1, Math.max(0, (t - t0) / 600)); anim.playbackRate = bas + (hedef - bas) * (1 - (1 - k) ** 3);
+        const k = Math.min(1, Math.max(0, (t - t0) / 600)), gecen = Math.max(0, Math.min(50, t - once)); once = t;
+        oran = bas + (hedef - bas) * (1 - (1 - k) ** 3);
+        if (k === 1 && hedef) { anim.playbackRate = 1; return; }
+        if (anim.playState !== 'paused') anim.currentTime += gecen * oran;
         if (k < 1) kare = requestAnimationFrame(adim);
       };
       kare = requestAnimationFrame(adim);
