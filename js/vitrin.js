@@ -177,7 +177,6 @@
     ekranlar.forEach((e) => adYaz(e, e.siteler[tur]));
     adres.textContent = ad ? `${s.includes(t.ek) || ad.includes(' ') ? s : s + t.ek}.com` : t.adres;
     gorsel.setAttribute('aria-label', `${V.gorsel}: ${isim()}, ${t.ad}`);
-    $('[data-vt-not]').textContent = ad ? V.not_ad : V.not;
   }
   const resimler = (k) => $$('img[data-src]', k).forEach((i) => { if (i.dataset.srcset) i.srcset = i.dataset.srcset; i.src = i.dataset.src; i.removeAttribute('data-src'); });
   let eskiZaman = 0;
@@ -192,14 +191,14 @@
       if (i === BERBER && eski !== i) { e.kopuk.yer = 0; e.kopuk.hedef = .47; }
     });
     clearTimeout(eskiZaman); eskiZaman = setTimeout(() => $$('.is-eski').forEach((s) => s.classList.remove('is-eski')), 950);
-    const g = $('[data-vt-gezin]'); g.setAttribute('href', TUR[i].link); g.firstElementChild.textContent = TUR[i].gezin;
+    const g = $('[data-vt-gezin]'); g.setAttribute('href', TUR[i].link); g.setAttribute('aria-label', TUR[i].gezin); // önizlemeye tıklayınca o türün örnek sitesi açılır
     yaz(); if (!sessiz) duyur(); calistir();
   }
   let duyuruZaman = 0;
   const duyur = () => { clearTimeout(duyuruZaman); duyuruZaman = setTimeout(() => { $('[data-vt-durum]').textContent = V.durum.replace('{ad}', isim()).replace('{tur}', TUR[tur].ad); }, 700); };
 
   // ---------- hareket: yalnızca görünürken çizilir; saç hep, ustura yerine varana kadar ----------
-  const durdu = () => document.hidden || azHareket.matches || spot.classList.contains('is-durdu') || spot.classList.contains('is-elle-durdu');
+  const durdu = () => document.hidden || azHareket.matches || spot.classList.contains('is-durdu');
   // Sayfa kayarken saç ve köpük çizimi bekler, durunca kaldığı yerden sürer: her karede tuvali baştan çizmek kaydırmayı takıltıyordu.
   // "saat" yalnızca çizim sürerken ilerler ki beklemeden sonra saç bir anda başka yere atlamasın.
   let calisiyor = false, sonKare = 0, saat = 0, kayiyor = false, kaymaZaman = 0;
@@ -225,8 +224,12 @@
   });
 
   // ---------- kendiliğinden geçiş ----------
-  const SURE = 5500; let zaman = 0;
-  function sonraki() { clearTimeout(zaman); if (secildi || durdu()) return; zaman = setTimeout(() => { if (secildi || durdu() || kayiyor) return; turSec((tur + 1) % TUR.length, true); sonraki(); }, SURE); }
+  // Fare ya da klavye önizlemenin üstündeyken tür değişmez: ziyaretçi hangi siteyi görüyorsa tıklayınca o açılır.
+  const SURE = 5500; let zaman = 0, ustunde = false;
+  function sonraki() { clearTimeout(zaman); if (secildi || ustunde || durdu()) return; zaman = setTimeout(() => { if (secildi || durdu() || kayiyor) return; turSec((tur + 1) % TUR.length, true); sonraki(); }, SURE); }
+  const bekle = (d) => () => { ustunde = d; sonraki(); }, onizleme = $('[data-vt-gezin]');
+  onizleme.addEventListener('pointerenter', bekle(true)); onizleme.addEventListener('pointerleave', bekle(false));
+  onizleme.addEventListener('focus', bekle(true)); onizleme.addEventListener('blur', bekle(false));
   const sec = () => { secildi = true; clearTimeout(zaman); };
 
   girdi.addEventListener('focus', () => { sec(); yaziTipleri(); kok.classList.add('is-yaziyor'); });
@@ -238,12 +241,6 @@
   });
   $('[data-vt-form]').addEventListener('submit', (e) => { e.preventDefault(); girdi.blur(); });
   dugmeler.forEach((d, i) => d.addEventListener('click', () => { sec(); if (i !== tur) turSec(i); }));
-  const hareket = $('[data-hareket]');
-  if (!azHareket.matches) hareket.hidden = false;
-  hareket.addEventListener('click', () => {
-    const dur = spot.classList.toggle('is-elle-durdu'), m = dur ? hareket.dataset.baslat : hareket.dataset.durdur;
-    hareket.setAttribute('aria-label', m); hareket.title = m; calistir(); sonraki();
-  });
   const uyan = () => { calistir(); sonraki(); };
   new MutationObserver(uyan).observe(spot, { attributes: true, attributeFilter: ['class'] });
   document.addEventListener('visibilitychange', uyan);

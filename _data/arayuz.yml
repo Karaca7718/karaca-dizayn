@@ -66,8 +66,6 @@ tr:
     tur: İşletme türü
     gorsel: "Örnek site önizlemesi"
     durum: "Önizleme: {ad}, {tur}"
-    not: Adınızı yazın, sitenizi anında görün.
-    not_ad: Bu bir taslak. Sizinkini size özel tasarlarız.
     mesaj: "İşletmem:"
     mesaj_son: "Girişteki vitrinde denedim, buna benzer bir site istiyorum."
     turler:
@@ -75,8 +73,6 @@ tr:
       - { ad: Kuaför, ornek: Tutam, ek: kuafor, adres: karacadesign.vercel.app, link: /ornekler/tutam/, gezin: Kuaför örneğini gezin, menu: [Hizmetler, Renkler, Adres], dugme: Randevu alın, yazi: "Kesim, boya, fön. Gününüzü ve saatinizi siz seçin." }
       - { ad: Berber, ornek: Perdah, ek: berber, adres: karacadesign.vercel.app, link: /ornekler/perdah/, gezin: Berber örneğini gezin, menu: [Tarife, Kaç numara?, Adres], dugme: Randevu alın, yazi: "Köpüğü siz alın, gerisini ustaya bırakın." }
       - { ad: Restoran, ornek: Sini, ek: restoran, adres: karacadesign.vercel.app, link: /ornekler/sini/, gezin: Restoran örneğini gezin, menu: [Menü, Günün yemeği, Adres], dugme: Masa ayırtın, yazi: "Tabaklar ortaya, sofra hepinize." }
-  hareket_durdur: Hareketleri durdur
-  hareket_baslat: Hareketleri başlat
   teknolojiler: Kullandığımız teknolojiler
   proje_etiketleri: Proje etiketleri
   hakkimda_baslik: Hakkımızda
@@ -178,7 +174,6 @@ tr:
     teklif: Bu sonuçla ücretsiz teklif al
     yeni: Başka site dene
     kapat: Kapat
-    not: Bu, sitenizin ana sayfasına bakan hızlı bir ön kontroldür. Detaylı inceleme için teklif formundan yazmanız yeterli.
     puan_mesaj: "Ön kontrol puanı:"
     yedek: Formdan ücretsiz kontrol iste
     hata_gecersiz: Bu adres kontrol edilemiyor. ornekisletme.com gibi bir adres yazın.
@@ -335,8 +330,6 @@ en:
     tur: Business type
     gorsel: "Sample site preview"
     durum: "Preview: {ad}, {tur}"
-    not: Type your name and see your site right away.
-    not_ad: This is a sketch. We design yours from scratch.
     mesaj: "My business:"
     mesaj_son: "I tried the live preview and would like a site like this."
     turler:
@@ -344,8 +337,6 @@ en:
       - { ad: Salon, ornek: Tutam, ek: salon, adres: karacadesign.vercel.app, link: /ornekler/tutam/, gezin: Explore the salon sample, menu: [Services, Colours, Find us], dugme: Book a visit, yazi: "Cut, colour, blow-dry. You pick the day and time." }
       - { ad: Barber, ornek: Perdah, ek: barber, adres: karacadesign.vercel.app, link: /ornekler/perdah/, gezin: Explore the barber sample, menu: [Prices, Which number?, Find us], dugme: Book a chair, yazi: "Shave off the foam, leave the rest to us." }
       - { ad: Restaurant, ornek: Sini, ek: restaurant, adres: karacadesign.vercel.app, link: /ornekler/sini/, gezin: Explore the restaurant sample, menu: [Menu, Dish of the day, Find us], dugme: Book a table, yazi: "Dishes in the middle, a table for everyone." }
-  hareket_durdur: Pause animations
-  hareket_baslat: Play animations
   teknolojiler: Technologies we use
   proje_etiketleri: Project tags
   hakkimda_baslik: About us
@@ -447,7 +438,6 @@ en:
     teklif: Get a free quote with this result
     yeni: Check another site
     kapat: Close
-    not: This is a quick check of your site's home page. For a detailed review, just write to us through the quote form.
     puan_mesaj: "Quick check score:"
     yedek: Request a free check via the form
     hata_gecersiz: This address can't be checked. Enter an address like yourbusiness.com.
