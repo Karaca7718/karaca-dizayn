@@ -78,7 +78,7 @@ h2 { font: 600 clamp(2.375rem, 5.4vw, 4.75rem)/1 var(--baslik); letter-spacing: 
 .salter { grid-area: 1 / 2 / span 2; position: relative; width: 60px; height: 44px; padding: 0; border: 0; background: none; }
 .salter::before { content: ""; position: absolute; inset: 6px 2px; border-radius: 16px; background: #747a88; transition: background .3s; }
 .salter i { position: absolute; left: 6px; top: 10px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .3s var(--yumusak); }
-.is-yanik .salter::before { background: var(--gece); } .is-yanik .salter i { transform: translateX(24px); background: var(--isik); }
+.is-yanik .salter::before { background: var(--gece); } .is-yanik .salter i { transform: translateX(24px); background: #ffd9ad; }
 .js .is__detay { display: none; } .is__detay { margin-top: 12px; }
 
 dl.uc { display: grid; gap: 14px; } dl.uc dt { font-weight: 800; } dl.uc dd { text-wrap: pretty; }
