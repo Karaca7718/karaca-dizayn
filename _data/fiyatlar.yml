@@ -3,7 +3,8 @@
 baslik: Paketlerimiz
 aciklama: Size uyan paketi seçin, ihtiyacınızı yazın; size özel ücretsiz teklif hazırlayalım.
 not: |-
-  Fiyatlar tek seferliktir. Yayından sonraki bakım dahil değildir; isterseniz aylık ücretle eklenir.
+  Fiyatlar tek seferliktir. Alan adı (.com) dahil değildir; ilk yıl için 750 TL'dir.
+  Yayından sonraki bakım da dahil değildir; isterseniz aylık ücretle eklenir.
   E-ticarette kartla online ödeme yoktur; siparişler WhatsApp ya da havale/EFT ile alınır.
 paketler:
   - ad: Başlangıç
@@ -64,6 +65,10 @@ karsilastirma:
 # Fiyat hesaplayıcıdaki eklentiler. Fiyat yalnızca sayı olarak yazılır (örnek: 750).
 # "aylik: true" olanlar tek seferlik toplama eklenmez, ayrıca "/ ay" olarak gösterilir.
 eklentiler:
+  - ad: Alan adı (.com)
+    aciklama: Sitenizin adresi, ilk yıl için. Yenilemesi her yıl ayrıca ödenir.
+    fiyat: 750
+    aylik: false
   - ad: İkinci dil (İngilizce sürüm)
     aciklama: Sitenizin İngilizce sürümü ve dil değiştirme düğmesi.
     fiyat: 750

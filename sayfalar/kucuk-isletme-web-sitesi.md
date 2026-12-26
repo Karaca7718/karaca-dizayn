@@ -15,7 +15,7 @@ paketler: [Başlangıç, Profesyonel, Premium]
 ornekler: [Perdah, Tutam]
 sss:
   - soru: Paket fiyatının dışında ne öderim?
-    cevap: Kendi alan adınızı (.com gibi) istiyorsanız onun yıllık ücretini kayıt firmasına ödersiniz. Barındırma seçeneklerini de teklifte konuşuruz. Aylık bakım isteğe bağlıdır, zorunlu değildir.
+    cevap: Kendi alan adınızı (.com) istiyorsanız ilk yıl için 750 TL eklenir, sonraki yıllarda yenileme ücreti ayrıca ödenir. Barındırma seçeneklerini de teklifte konuşuruz. Aylık bakım isteğe bağlıdır, zorunlu değildir.
   - soru: Tek sayfayla başlayıp sonra büyütebilir miyim?
     cevap: Evet. Yeni sayfa, galeri ya da içerik paneli sonradan eklenebilir. Bunun fiyatını o zaman, eklenecek işe göre konuşuruz.
   - soru: Logom ve hazır yazılarım yok, sorun olur mu?

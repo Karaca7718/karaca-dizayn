@@ -4119,9 +4119,9 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
   .test .test__eylemler .lg-btn { min-height: 48px; height: 48px; }
   .test .test__not { margin-top: 8px; }
 
-  /* hesaplayıcı: eklentiler üç kart yan yana */
+  /* hesaplayıcı: eklentiler iki sütun */
   .hesap .hesap__izgara { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 28px; }
-  .hesap__ekler { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+  .hesap__ekler { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
   .hesap__ek { height: 100%; }
   .hesap__ek .hesap__secenek {
     display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 10px; row-gap: 4px;
@@ -4634,6 +4634,7 @@ a.kanit:hover { box-shadow: inset 0 0 0 1px var(--k-cizgi-2), 0 22px 44px -22px 
 .hesap input:checked + .hesap__secenek .hesap__radyo { box-shadow: inset 0 0 0 5.5px var(--bej); }
 .hesap input:checked + .hesap__secenek .hesap__tik { background: var(--bej); }
 .hesap__toplam b { color: var(--bej-acik); }
+.hesap__aylik { color: var(--bej); }
 
 /* ==========================================================
    SADE ÜST MENÜ: ince çubuk, küçük logo, gri bağlantılar,

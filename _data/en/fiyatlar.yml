@@ -2,7 +2,8 @@
 baslik: Our packages
 aciklama: Pick the package that fits you and tell us what you need; we'll prepare a free quote tailored to you.
 not: |-
-  Prices are one-time. Maintenance after launch is not included; you can add it for a monthly fee.
+  Prices are one-time. The domain name (.com) is not included; it costs 750 TL for the first year.
+  Maintenance after launch is not included either; you can add it for a monthly fee.
   E-commerce sites have no online card payment; orders are taken via WhatsApp or bank transfer.
 paketler:
   - ad: Starter
@@ -59,6 +60,8 @@ karsilastirma:
 
 # Price calculator add-ons. If "fiyat" is empty, the price in the Turkish file (same order) is used.
 eklentiler:
+  - ad: Domain name (.com)
+    aciklama: Your site's address for the first year. Renewal is paid separately each year.
   - ad: Second language (English version)
     aciklama: An English version of the site with a language switch.
   - ad: Logo design
