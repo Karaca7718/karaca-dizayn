@@ -1,4 +1,4 @@
-// Nur Fanus: örnek portföy sitesi. Girişteki oda (isik.js), işler, iş penceresi ve örnek iletişim formu.
+// Nur Fanus: örnek portföy sitesi. Girişteki lamba, işler, iş penceresi ve örnek iletişim formu.
 (() => {
   const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)];
   const azHareket = matchMedia('(prefers-reduced-motion: reduce)'), duyur = (m) => { $('[data-duyuru]').textContent = m; };
@@ -7,38 +7,19 @@
   const telefon = matchMedia('(max-width: 1023px) and (pointer: coarse)');
   ['gesturestart', 'gesturechange'].forEach((o) => document.addEventListener(o, (e) => { if (telefon.matches) e.preventDefault(); }, { passive: false }));
 
-  // ---------- giriş: lambalar ----------
+  // ---------- giriş: masanın üstündeki lamba açılışta yanar, dokununca söner ----------
   (() => {
-    const giris = $('[data-giris]'), sahne = $('[data-sahne]'), dugmeler = $$('[data-lamba]'), gun = $('[data-gun]'), hepsi = $('[data-hepsi]'), ADLAR = dugmeler.map((d) => d.textContent.trim());
-    const yedek = () => sahne.insertAdjacentHTML('beforeend', '<picture><source media="(max-aspect-ratio: 1/1)" srcset="gorsel/tel-yedek.webp"><img class="yedek" src="gorsel/masa-yedek.webp" alt=""></picture>'); // WebGL yoksa hazır görsel
-    const S = window.IsikSahnesi?.($('[data-tuval]'), sahne, (kutular) => kutular.forEach(([x, y, w, h], i) => { dugmeler[i].style.cssText = `left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%`; }), yedek);
-    if (!S) { yedek(); return; }
-    const yanik = [0, 0, 0, 0, 0], D = S.durum; let secili = 0, dongu = 0, once = 0, titre = 0;
-    const sayfaTonu = () => { // son dokunulan lambanın rengi sayfanın zeminine hafifçe yansır
-      if (yanik[secili]) document.documentElement.style.setProperty('--ton', `#${D.renk[secili]}`); else document.documentElement.style.setProperty('--ton', 'var(--alci)');
+    const giris = $('[data-giris]'), lamba = $('[data-lamba]'), gorsel = $('[data-oda]'), acik = $('[data-oda-acik]'); let dokundu = false;
+    // Lambanın fotoğraftaki yeri (oran): [görselin oranı, orta x, orta y, en, boy, yaslama x, yaslama y]; CSS'teki object-position ile aynı
+    const YER = { genis: [2400 / 1440, .7655, .32, .106, .27, .78, .42], dik: [1200 / 1320, .5, .378, .144, .2, .5, .58] }, dik = matchMedia('(max-aspect-ratio: 1/1)');
+    const yerlestir = () => {
+      const [o, x, y, w, h, px, py] = dik.matches ? YER.dik : YER.genis, W = gorsel.clientWidth, H = gorsel.clientHeight, gw = Math.max(W, H * o), gh = gw / o;
+      lamba.style.cssText = `left:${(W - gw) * px + (x - w / 2) * gw}px;top:${(H - gh) * py + (y - h / 2) * gh}px;width:${w * gw}px;height:${h * gh}px`;
     };
-    const kare = (t) => {
-      const dt = Math.min(.05, (t - once) / 1000); once = t; let suruyor = false; titre = Math.max(0, titre - dt);
-      yanik.forEach((h, i) => { const f = h - D.guc[i]; if (Math.abs(f) < .004) D.guc[i] = h; else { D.guc[i] += f * (1 - Math.exp(-dt * (h ? 9 : 13))); suruyor = true; } });
-      if (titre) suruyor = true; D.kirpis = titre && Math.sin(t / 34) < -.2 ? .25 : 1; // tüp lamba yanarken göz kırpar
-      S.ciz(); dongu = suruyor ? requestAnimationFrame(kare) : 0;
-    };
-    const oyna = () => { if (azHareket.matches) { yanik.forEach((h, i) => { D.guc[i] = h; }); S.ciz(); } else if (!dongu) { once = performance.now(); dongu = requestAnimationFrame(kare); } };
-    const yaz = () => {
-      dugmeler.forEach((d, i) => d.setAttribute('aria-pressed', String(!!yanik[i]))); const is = yanik.some(Boolean) ? 'söndürün' : 'yakın'; $('[data-hepsi-is]').textContent = is; hepsi.setAttribute('aria-label', `Hepsini ${is}`);
-      $('[data-secili]').textContent = ADLAR[secili]; const r = $(`[name="renk"][value="${D.renk[secili]}"]`); if (r) r.checked = true; sayfaTonu();
-    };
-    const ayarla = (i, d) => { yanik[i] = d ? 1 : 0; if (i === 4 && d && !azHareket.matches) titre = .45; };
-    dugmeler.forEach((d, i) => d.addEventListener('click', () => { baslangic = false; secili = i; ayarla(i, !yanik[i]); yaz(); oyna(); }));
-    $$('[name="renk"]').forEach((r) => r.addEventListener('change', () => { baslangic = false; D.renk[secili] = r.value; ayarla(secili, 1); yaz(); oyna(); duyur(`${ADLAR[secili]}: ${r.parentElement.textContent.trim()}`); }));
-    hepsi.addEventListener('click', () => { baslangic = false; const ac = !yanik.some(Boolean); yanik.forEach((_, i) => ayarla(i, ac)); yaz(); oyna(); });
-    const gunYaz = () => { D.gun = gun.value / 100; gun.setAttribute('aria-valuetext', `%${gun.value} gün ışığı`); S.ciz(); };
-    gun.addEventListener('input', gunYaz); gunYaz();
-    let baslangic = true;
-    S.hazir.then(async () => { // açılış: lambalar sırayla yanar
-      giris.classList.add('is-hazir'); $('[data-lambalar]').hidden = false; $('[data-pano]').hidden = false;
-      for (const i of [3, 0, 2, 1, 4]) { if (!baslangic) break; ayarla(i, 1); yaz(); oyna(); if (!azHareket.matches) await new Promise((t) => setTimeout(t, 260)); }
-    });
+    const yakSondur = (d) => { giris.classList.toggle('is-yanik', d); lamba.setAttribute('aria-pressed', String(d)); $('[data-lamba-is]').textContent = d ? 'Işığı kapatın' : 'Işığı açın'; };
+    yakSondur(false); lamba.hidden = false; new ResizeObserver(yerlestir).observe(gorsel);
+    lamba.addEventListener('click', () => { dokundu = true; yakSondur(!giris.classList.contains('is-yanik')); });
+    Promise.allSettled([gorsel.decode(), acik.decode()]).then(() => setTimeout(() => { if (!dokundu) yakSondur(true); }, azHareket.matches ? 0 : 650));
   })();
 
   // ---------- işler: ekrana girince sırayla yanar; düğmesi söndürür, böylece gündüz hâli de görülür ----------

@@ -25,7 +25,7 @@ t.resize((260, 563), Image.LANCZOS).save(u + f'ornek-{ad}-mobil-260.webp', quali
     r.writeHead(200, { 'Content-Type': TUR[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r);
   });
   await new Promise((t) => sunucu.listen(0, '127.0.0.1', t));
-  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); // Fanus'un ışığı WebGL ister
+  const b = await chromium.launch();
   try {
     for (const ad of ORNEKLER) {
       const gecici = fs.mkdtempSync(path.join(os.tmpdir(), 'ornek-'));
@@ -33,7 +33,7 @@ t.resize((260, 563), Image.LANCZOS).save(u + f'ornek-{ad}-mobil-260.webp', quali
         const p = await b.newPage(secenek);
         await p.goto(`http://127.0.0.1:${sunucu.address().port}/ornekler/${ad}/`, { waitUntil: 'networkidle' });
         await p.addStyleTag({ content: '.serit{display:none!important}.giris{min-height:100svh!important}' }); // "Örnek tasarım" etiketi kartta zaten var
-        await p.waitForTimeout({ perdah: 3500, fanus: 4500 }[ad] || 800); // Perdah'ta ustura ilk geçişini bitirsin, Fanus'ta lambalar yansın
+        await p.waitForTimeout({ perdah: 3500, fanus: 3000 }[ad] || 800); // Perdah'ta ustura ilk geçişini bitirsin, Fanus'ta lamba yansın
         await p.screenshot({ path: `${gecici}/${dosya}.png` }); await p.close();
       };
       await Promise.all([

@@ -35,7 +35,10 @@
 </div>
 <div class="vs vs--portfoy" data-vs="portfoy">
   <div class="vs__ust"><b data-vs-logo>{{ v.turler[4].ornek }}</b><span class="vs__menu">{% for m in v.turler[4].menu %}<i>{{ m }}</i>{% endfor %}</span><em>{{ v.turler[4].dugme }}</em></div>
-  <canvas class="vs__oda" data-vs-oda></canvas>
+  {%- comment %} aynı odanın lamba sönük ve yanık iki fotoğrafı; site açılınca lamba yanar {% endcomment %}
+  {% if include.ilk %}<div class="vs__oda"><img data-src="{{ '/assets/vitrin/oda-kapali.webp' | relative_url }}" alt="" width="1200" height="720" decoding="async"><img class="vs__oda-acik" data-src="{{ '/assets/vitrin/oda-acik.webp' | relative_url }}" alt="" width="1200" height="720" decoding="async"></div>
+  {%- else %}<div class="vs__oda"><img data-src="{{ '/assets/vitrin/oda-tel-kapali.webp' | relative_url }}" alt="" width="360" height="396" decoding="async"><img class="vs__oda-acik" data-src="{{ '/assets/vitrin/oda-tel-acik.webp' | relative_url }}" alt="" width="360" height="396" decoding="async"></div>{% endif %}
+  <p class="vs__ad" data-vs-ad>{{ v.turler[4].ornek }}</p>
   <p class="vs__yazi">{{ v.turler[4].yazi }}</p>
   <span class="vs__dugme">{{ v.turler[4].dugme }}</span>
 </div>
