@@ -49,3 +49,15 @@ liste:
     renk: '#c5281c'
     gorsel: /assets/uploads/ornek-perdah.webp
     gorsel_mobil: /assets/uploads/ornek-perdah-mobil.webp
+  - ad: Nur Fanus
+    tur: Kişisel portföy
+    aciklama: Işık tasarımcısının adı raflarda duruyor, odayı ziyaretçi aydınlatıyor. Lambayı yakıp rengini seçince ışık harflere vurur, gölgeler değişir.
+    ozellikler:
+      - Gerçek ışık gibi karışan renkli lambalar
+      - Geceden gündüze ışık ayarı
+      - Her işte istek, çözüm, sonuç ve ölçülü çizim
+      - Doldurdukça lambası yanan iletişim formu
+    link: /ornekler/fanus/
+    renk: '#4a5cff'
+    gorsel: /assets/uploads/ornek-fanus.webp
+    gorsel_mobil: /assets/uploads/ornek-fanus-mobil.webp

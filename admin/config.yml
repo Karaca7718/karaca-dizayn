@@ -444,7 +444,7 @@ collections:
       - { name: aciklama, label: Google açıklaması, widget: text, hint: "En çok 160 karakter." }
       - { name: giris, label: Giriş cümlesi, widget: text }
       - { name: whatsapp, label: Hazır WhatsApp mesajı, widget: string }
-      - { name: ornekler, label: Gösterilecek örnekler, label_singular: Örnek, widget: list, required: false, hint: "Örnek tasarımın adı: Kıvrım, Tutam, Sini, Perdah" }
+      - { name: ornekler, label: Gösterilecek örnekler, label_singular: Örnek, widget: list, required: false, hint: "Örnek tasarımın adı: Kıvrım, Tutam, Sini, Perdah, Nur Fanus" }
       - { name: projeler, label: Gösterilecek projeler, label_singular: Proje, widget: list, required: false, hint: "Projenin adı: Lazer Bahçesi, Oyunhane, Karaca Design" }
       - { name: paketler, label: Gösterilecek paketler, label_singular: Paket, widget: list, required: false, hint: "Paketin adı. Boşsa hiçbiri görünmez." }
       - { name: eklentiler, label: Gösterilecek ek hizmetler, label_singular: Ek hizmet, widget: list, required: false }

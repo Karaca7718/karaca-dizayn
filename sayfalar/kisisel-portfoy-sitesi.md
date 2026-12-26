@@ -12,6 +12,7 @@ giris: Adınızı arayan biri dağınık profiller yerine tek bir sayfa bulsun. 
 whatsapp: Merhaba, kendim için kişisel site ya da portföy yaptırmak istiyorum.
 paketler: [Başlangıç, Profesyonel]
 ilgili: [/kucuk-isletme-web-sitesi/, /web-sitesi-bakim/, /kurumsal-web-sitesi/]
+ornekler: [Nur Fanus]
 sss:
   - soru: Henüz çok işim yok, yine de portföy yaptırabilir miyim?
     cevap: Evet. Üç iyi iş, on ortalama işten daha güçlü durur. Okul projesi ya da kendi denemeniz de olabilir; yanına öyle olduğunu yazmanız yeterli.
