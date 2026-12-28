@@ -19,6 +19,7 @@ Web tasarım işinin tanıtım sitesi: Jekyll, Vercel'de yayında (`main` dalı)
 
 - Hayali işletmeler için hazırlanan siteler `ornekler/<ad>/` klasöründe durur (kendi CSS, JS, yazı tipi ve görselleriyle) ve ana sayfada **Projeler'den ayrı** "Örnek tasarımlar" bölümünde, Projeler ile aynı kart kaydırıcısında görünür (`_data/ornekler.yml`, İngilizcesi `_data/en/ornekler.yml`).
 - Her örnekte üstte "Örnek tasarım, hayali işletme" şeridi ve `noindex` bulunur; gerçek müşteri gibi gösterilmez.
+- Her örneğin `<head>` bölümünde `<meta name="darkreader-lock">` ve `<meta name="color-scheme" content="only light">` bulunur; yoksa koyu mod eklentileri yazıları görünmez yapar.
 - Örneğin görünümü değişince kart görsellerini yenile: `bundle exec jekyll build -q && node araclar/ornek-gorsel.js`
 
 ## SEO
