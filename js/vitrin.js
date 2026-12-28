@@ -10,12 +10,12 @@
   const azHareket = matchMedia('(prefers-reduced-motion: reduce)');
   const spot = kok.closest('.spot');
   const girdi = $('[data-vt-ad]'), dugmeler = $$('[data-vt-tur]'), adres = $('[data-vt-adres]'), gorsel = $('[data-vt-gorsel]');
-  const RENK = ['#f6adbf', '#a9cde2', '#c5281c', '#f4b41f', '#e0b88c'], KUAFOR = 1, BERBER = 2; // sıra: kafe, kuaför, berber, restoran, portföy
+  const RENK = ['#f6adbf', '#a9cde2', '#c5281c', '#f4b41f', '#e0b88c', '#9fd0cc'], KUAFOR = 1, BERBER = 2; // sıra: kafe, kuaför, berber, restoran, portföy, otel
   let tur = 0, ad = '', secildi = false;
 
   // ---------- adı kutusuna sığdır ----------
   const olcer = document.createElement('canvas').getContext('2d');
-  const YAZI = { kafe: { f: '400 100px "Vitrin Kafe"', ara: 0, satir: .92, en: 1.5 }, restoran: { f: '400 100px "Vitrin Restoran"', ara: -.035, satir: 1.06, en: 1.4 }, kuafor: { f: '800 100px "Vitrin Kuafor"', ara: -.04, satir: .96, en: 1.5 }, berber: { f: '400 100px "Vitrin Berber"', ara: 0, satir: 1, en: 1 }, portfoy: { f: '600 100px "Vitrin Portfoy"', ara: -.04, satir: .98, en: 1.2 } };
+  const YAZI = { kafe: { f: '400 100px "Vitrin Kafe"', ara: 0, satir: .92, en: 1.5 }, restoran: { f: '400 100px "Vitrin Restoran"', ara: -.035, satir: 1.06, en: 1.4 }, kuafor: { f: '800 100px "Vitrin Kuafor"', ara: -.04, satir: .96, en: 1.5 }, berber: { f: '400 100px "Vitrin Berber"', ara: 0, satir: 1, en: 1 }, portfoy: { f: '600 100px "Vitrin Portfoy"', ara: -.04, satir: .98, en: 1.2 }, otel: { f: '400 100px "Vitrin Otel"', ara: -.02, satir: 1.02, en: 1 } };
   const genislik = (m, y) => { olcer.font = y.f; return olcer.measureText(m).width / 100 + y.ara * m.length; };
   // Kelimeleri en çok 3 satıra bölmenin en büyük punto veren yolunu bulur
   function sigdir(metin, y, W, H) {
@@ -161,7 +161,7 @@
     }
     if (tip === 'kafe') { el.cizim ||= el.firstElementChild; if (!ad) { if (el.firstElementChild !== el.cizim) el.replaceChildren(el.cizim); el.style.fontSize = ''; return; } }
     const y = YAZI[tip], yazi = tip === 'restoran' ? kucuk(m) : m;
-    const s = ufak ? sigdir(yazi, y, W * (tip === 'kafe' ? .5 : .46), (H - W * .1) * .74) : tip === 'kafe' ? sigdir(yazi, y, W * (dik ? .88 : .84), H * (dik ? (H < W * 1.3 ? .235 : .25) : .37)) : sigdir(yazi, y, W * (dik ? .88 : .43), H * (dik ? .22 : .44));
+    const s = tip === 'otel' ? sigdir(yazi, y, W * (dik ? .88 : .8), H * (dik ? .2 : ufak ? .32 : .27)) : ufak ? sigdir(yazi, y, W * (tip === 'kafe' ? .5 : .46), (H - W * .1) * .74) : tip === 'kafe' ? sigdir(yazi, y, W * (dik ? .88 : .84), H * (dik ? (H < W * 1.3 ? .235 : .25) : .37)) : sigdir(yazi, y, W * (dik ? .88 : .43), H * (dik ? .22 : .44));
     el.style.fontSize = `${s.p.toFixed(1)}px`;
     el.replaceChildren(...s.satirlar.map((satir) => {
       const b = document.createElement('span'); b.className = 'vs__satir';
@@ -260,7 +260,7 @@
   let genis = 0;
   new ResizeObserver(() => { const w = ekranlar[0].el.clientWidth; const h = ekranlar[0].el.clientHeight; if (w + h * 1e4 !== genis) { genis = w + h * 1e4; yaz(); calistir(); } }).observe(ekranlar[0].el);
   if (document.fonts) document.fonts.addEventListener('loadingdone', () => { yaz(); calistir(); });
-  const yaziTipleri = () => { if (document.fonts) ['400 20px "Vitrin Kafe"', '400 20px "Vitrin Restoran"', '400 20px "Vitrin Berber"', '600 20px "Vitrin Portfoy"', '800 20px "Vitrin Kuafor"'].forEach((f) => document.fonts.load(f, 'aış').catch(() => {})); };
+  const yaziTipleri = () => { if (document.fonts) ['400 20px "Vitrin Kafe"', '400 20px "Vitrin Restoran"', '400 20px "Vitrin Berber"', '600 20px "Vitrin Portfoy"', '400 20px "Vitrin Otel"', '800 20px "Vitrin Kuafor"'].forEach((f) => document.fonts.load(f, 'aış').catch(() => {})); };
   const sonra = () => setTimeout(() => {
     resimler(kok); // öbür türlerin görselleri ve yazı tipleri sayfa açıldıktan sonra
     yaziTipleri();

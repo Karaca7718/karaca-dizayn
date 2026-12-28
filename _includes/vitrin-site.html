@@ -1,5 +1,5 @@
 {%- comment -%}
-  Girişteki canlı vitrinin içindeki beş küçük site (kafe, kuaför, berber, restoran, portföy). Tarayıcı ve telefon için birer kez çağrılır.
+  Girişteki canlı vitrinin içindeki altı küçük site (kafe, kuaför, berber, restoran, portföy, otel). Tarayıcı ve telefon için birer kez çağrılır.
   Yerleşim ekranın biçimine göre değişir (css/vitrin.css, @container). Adı js/vitrin.js yazar ve sığdırır.
   ilk: açılışta görünen sitenin görseli hemen yüklensin mi
 {%- endcomment -%}
@@ -41,4 +41,11 @@
   <p class="vs__ad" data-vs-ad>{{ v.turler[4].ornek }}</p>
   <p class="vs__yazi">{{ v.turler[4].yazi }}</p>
   <span class="vs__dugme">{{ v.turler[4].dugme }}</span>
+</div>
+<div class="vs vs--otel" data-vs="otel">
+  <div class="vs__ust"><b data-vs-logo>{{ v.turler[5].ornek }}</b><span class="vs__menu">{% for m in v.turler[5].menu %}<i>{{ m }}</i>{% endfor %}</span></div>
+  {% if include.ilk %}<img class="vs__gol" data-src="{{ '/assets/vitrin/gol.webp' | relative_url }}" alt="" width="1200" height="705" decoding="async">
+  {%- else %}<img class="vs__gol" data-src="{{ '/assets/vitrin/gol-tel.webp' | relative_url }}" alt="" width="480" height="907" decoding="async">{% endif %}
+  <div class="vs__gok"><p class="vs__ad" data-vs-ad>{{ v.turler[5].ornek }}</p><p class="vs__yazi">{{ v.turler[5].yazi }}</p></div>
+  <div class="vs__tarih"><span>{{ v.turler[5].tarih[0] }}<b>{{ v.turler[5].tarih[1] }}</b></span><span>{{ v.turler[5].tarih[2] }}<b>{{ v.turler[5].tarih[3] }}</b></span><em>{{ v.turler[5].dugme }}</em></div>
 </div>
