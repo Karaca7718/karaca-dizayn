@@ -2,7 +2,7 @@
 # Depo adını değiştirirsen aşağıdaki "repo" satırını da güncelle.
 backend:
   name: github
-  repo: MuhammedHmz1453/karaca-dizayn
+  repo: Karaca7718/karaca-dizayn
   branch: main
   # Sadece erişim token'ı ile giriş (GitHub ile giriş bu kurulumda çalışmıyor, düğmesi gizli)
   auth_methods: [token]

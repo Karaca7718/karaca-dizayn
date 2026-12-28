@@ -21,7 +21,7 @@ liste:
     gorsel: /assets/uploads/lazer-bahcesi-2.jpg
     gorsel_mobil: /assets/uploads/lazer-bahcesi-mobil.webp
     cizim: bahce
-    kod: https://github.com/MuhammedHmz1453/lazer-bahcesi
+    kod: https://github.com/Karaca7718/lazer-bahcesi
   - ad: Oyunhane
     iliski: Kendi projemiz
     amac: Telefona uygulama indirmeden, bağlantıya dokunup hemen oynanabilen oyunları tek yerde toplamak.
@@ -63,4 +63,4 @@ liste:
     gorsel: /assets/uploads/karaca-design-8.jpg
     gorsel_mobil: /assets/uploads/karaca-design-mobil.webp
     cizim: site
-    kod: https://github.com/MuhammedHmz1453/karaca-dizayn
+    kod: https://github.com/Karaca7718/karaca-dizayn
