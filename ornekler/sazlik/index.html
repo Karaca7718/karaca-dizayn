@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <base href="/ornekler/sazlik/"> <!-- adres sonda / olmadan yazılsa da dosyalar bulunur -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sazlık Pansiyon · Örnek tasarım</title>
+  <meta name="description" content="Karaca Design'ın hazırladığı örnek otel ve pansiyon sitesi. Sazlık hayali bir işletmedir.">
+  <!-- Hayali işletme: arama sonuçlarında gerçek bir pansiyon gibi çıkmasın -->
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#123b3d">
+  <link rel="icon" href="gorsel/simge.svg" type="image/svg+xml">
+  <link rel="preload" href="yazi/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="yazi/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="sazlik.css">
+  <script src="sazlik.js" defer></script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe atla</a>
+
+  <aside class="serit" aria-label="Örnek tasarım bilgisi">
+    <p><b>Örnek tasarım.</b> Sazlık hayali bir pansiyondur.</p>
+    <a href="/#ornekler">Karaca Design'a dön</a>
+  </aside>
+
+  <main id="icerik" tabindex="-1">
+    <!-- Giriş: aynı balkondan gölün sabah ve akşam fotoğrafı -->
+    <section class="giris" aria-labelledby="ad" data-giris>
+      <div class="manzara">
+        <picture><source media="(max-aspect-ratio: 1/1)" srcset="gorsel/tel-sabah.webp"><img src="gorsel/sabah.webp" srcset="gorsel/sabah-1280.webp 1280w, gorsel/sabah.webp 2400w" sizes="max(100vw, 160vh)" alt="Balkonda iki kahve, önünde iskele ve sabah sisi altında göl" width="2400" height="1410" fetchpriority="high" draggable="false"></picture>
+        <picture><source media="(max-aspect-ratio: 1/1)" srcset="gorsel/tel-aksam.webp"><img class="manzara__aksam" src="gorsel/aksam.webp" srcset="gorsel/aksam-1280.webp 1280w, gorsel/aksam.webp 2400w" sizes="max(100vw, 160vh)" alt="" width="2400" height="1410" draggable="false"></picture>
+      </div>
+      <header class="ust">
+        <p class="marka">Sazlık <span>Pansiyon</span></p>
+        <nav aria-label="Sayfa bölümleri"><a href="#odalar">Odalar</a><a href="#kahvalti">Kahvaltı</a><a href="#bilgiler">Bilgiler</a></nav>
+      </header>
+      <div class="tanit">
+        <h1 id="ad">Perdeyi açın, göl orada.</h1>
+        <p>Göl kıyısında üç odalı bir aile pansiyonu. Kahvaltınız göle karşı kurulur.</p>
+        <div class="vakit" role="group" aria-label="Manzaranın saati"><button type="button" aria-pressed="true" data-vakit="sabah">Sabah</button><button type="button" aria-pressed="false" data-vakit="aksam">Akşam</button></div>
+      </div>
+    </section>
+
+    <form class="ara" data-ara aria-label="Boş oda arayın" onsubmit="return false">
+      <button type="button" class="ara__alan" data-ac="giris"><span>Giriş</span><b data-y-giris>Tarih seçin</b></button>
+      <button type="button" class="ara__alan" data-ac="cikis"><span>Çıkış</span><b data-y-cikis>Tarih seçin</b></button>
+      <div class="ara__alan ara__kisi" role="group" aria-label="Kişi sayısı"><span>Kişi</span><div><button type="button" aria-label="Bir kişi azaltın" data-kisi="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><output data-y-kisi aria-live="polite">2 kişi</output><button type="button" aria-label="Bir kişi artırın" data-kisi="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div></div>
+      <button class="dugme" type="submit">Boş odaları görün</button>
+    </form>
+
+    <section class="odalar" id="odalar" aria-labelledby="odalar-baslik">
+      <div class="odalar__baslik"><h2 id="odalar-baslik" tabindex="-1">Üç oda, üçü de göle bakar</h2><p data-ozet-satir role="status">Tarih seçin, hangi odanın boş olduğunu ve toplam tutarı görün.</p></div>
+
+      <article class="oda" data-oda="iskele">
+        <img src="gorsel/oda-iskele.webp" srcset="gorsel/oda-iskele-800.webp 800w, gorsel/oda-iskele.webp 1400w" sizes="(max-width: 899px) 100vw, 60vw" alt="İskele odası: çift kişilik yatak, balkona açılan kapı ve göl manzarası" width="1400" height="933" loading="lazy">
+        <div class="oda__yazi">
+          <h3>İskele odası</h3>
+          <p>Kapısı balkona açılır. Masada iki kişilik yer var, iskele tam karşınızda.</p>
+          <ul><li>En çok 2 kişi</li><li>24 m², giriş kat</li><li>Çift kişilik yatak</li><li>Özel balkon</li></ul>
+          <div class="oda__alt"><p class="oda__fiyat" data-fiyat></p><p class="oda__durum" data-durum></p><button type="button" class="dugme" data-sec></button></div>
+        </div>
+      </article>
+      <article class="oda" data-oda="cati">
+        <img src="gorsel/oda-cati.webp" srcset="gorsel/oda-cati-800.webp 800w, gorsel/oda-cati.webp 1400w" sizes="(max-width: 899px) 100vw, 60vw" alt="Çatı odası: ahşap kaplı eğimli tavan, pencere önünde minderli sedir" width="1400" height="933" loading="lazy">
+        <div class="oda__yazi">
+          <h3>Çatı odası</h3>
+          <p>Ahşap tavanın altında, evin en sessiz katı. Pencerenin önündeki sedir kitap okumak için.</p>
+          <ul><li>En çok 2 kişi</li><li>22 m², çatı katı</li><li>Çift kişilik yatak</li><li>Pencere önü sedir</li></ul>
+          <div class="oda__alt"><p class="oda__fiyat" data-fiyat></p><p class="oda__durum" data-durum></p><button type="button" class="dugme" data-sec></button></div>
+        </div>
+      </article>
+      <article class="oda" data-oda="aile">
+        <img src="gorsel/oda-aile.webp" srcset="gorsel/oda-aile-800.webp 800w, gorsel/oda-aile.webp 1400w" sizes="(max-width: 899px) 100vw, 60vw" alt="Aile odası: bir çift, bir tek kişilik yatak ve ortada göle bakan pencere" width="1400" height="933" loading="lazy">
+        <div class="oda__yazi">
+          <h3>Aile odası</h3>
+          <p>Bir büyük, bir küçük yatak. İsterseniz bebek yatağını siz gelmeden kurarız.</p>
+          <ul><li>En çok 3 kişi</li><li>28 m², birinci kat</li><li>Çift ve tek kişilik yatak</li><li>Bebek yatağı ücretsiz</li></ul>
+          <div class="oda__alt"><p class="oda__fiyat" data-fiyat></p><p class="oda__durum" data-durum></p><button type="button" class="dugme" data-sec></button></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="ayir" id="ayirt" aria-labelledby="ayir-baslik" data-ayir hidden>
+      <div class="fis">
+        <h2 id="ayir-baslik" tabindex="-1">Konaklamanız</h2>
+        <dl data-fis></dl>
+      </div>
+      <form data-form novalidate onsubmit="return false">
+        <div class="alan"><label for="f-ad">Adınız soyadınız</label><input id="f-ad" name="ad" autocomplete="name" required aria-describedby="h-ad"><p class="hata" id="h-ad" data-hata></p></div>
+        <div class="alan"><label for="f-tel">Telefonunuz</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="h-tel"><p class="hata" id="h-tel" data-hata></p></div>
+        <div class="alan"><label for="f-not">Eklemek istedikleriniz <span>(isteğe bağlı)</span></label><textarea id="f-not" name="not" rows="3"></textarea></div>
+        <button class="dugme" type="submit">Rezervasyon isteği gönderin</button>
+        <p class="not" role="status" data-not></p>
+      </form>
+    </section>
+
+    <section class="kahvalti" id="kahvalti" aria-labelledby="kahvalti-baslik">
+      <img src="gorsel/kahvalti.webp" srcset="gorsel/kahvalti-900.webp 900w, gorsel/kahvalti.webp 1600w" sizes="(max-width: 899px) 100vw, 62vw" alt="Balkonda iki kişilik kahvaltı: simit, peynir, zeytin, domates, yumurta ve çay" width="1600" height="1067" loading="lazy">
+      <div class="kahvalti__yazi">
+        <h2 id="kahvalti-baslik">Kahvaltı oda fiyatına dahil</h2>
+        <p>Saat 08.30 ile 11.00 arasında, siz haber verince balkona ya da bahçeye kurulur.</p>
+        <ul><li>Fırından o sabah gelen simit ve ekmek</li><li>Bahçemizin zeytini, domatesi, salatalığı</li><li>Beyaz peynir, kaşar, tereyağı</li><li>Bal ve evde kaynayan vişne reçeli</li><li>İstediğiniz gibi pişen yumurta</li><li>Bitince tazelenen çay</li></ul>
+      </div>
+    </section>
+
+    <section class="gun" aria-labelledby="gun-baslik">
+      <div class="gun__resim"><img src="gorsel/iskele.webp" srcset="gorsel/iskele-1000.webp 1000w, gorsel/iskele.webp 1800w" sizes="100vw" alt="Gün batarken iskele, yanında bağlı kayık" width="1800" height="1012" loading="lazy"><h2 id="gun-baslik">Gölde bir gün</h2></div>
+      <ol>
+        <li><time datetime="07:00">07.00</time><p>Sis suyun üstündeyken iskele boş olur. Kahve mutfakta hazır.</p></li>
+        <li><time datetime="11:00">11.00</time><p>Kayık misafirlerin. Can yeleğini iskeledeki dolaptan alın.</p></li>
+        <li><time datetime="16:00">16.00</time><p>Kıyı yolu bisikletle düz ve gölgeli. İki bisikletimiz var.</p></li>
+        <li><time datetime="19:30">19.30</time><p>Güneş karşı tepenin arkasına iner. İskelede minder ve fener var.</p></li>
+      </ol>
+    </section>
+
+    <section class="bilgi" id="bilgiler" aria-labelledby="bilgi-baslik">
+      <h2 id="bilgi-baslik">Gelmeden önce</h2>
+      <dl>
+        <div><dt>Giriş ve çıkış</dt><dd>Odanız 14.00'te hazır olur, 12.00'ye kadar sizde kalır. Geç gelecekseniz haber verin, kapıda bekleriz.</dd></div>
+        <div><dt>İptal</dt><dd>Girişten üç gün öncesine kadar ücretsiz. Sonrasında ilk gece ücreti alınır.</dd></div>
+        <div><dt>Otopark</dt><dd>Bahçenin içinde dört araçlık, ücretsiz.</dd></div>
+        <div><dt>Evcil hayvan</dt><dd>İskele odasında kalabilir. Rezervasyonda yazmanız yeterli.</dd></div>
+        <div><dt>İnternet</dt><dd>Her odada ve iskelede var, şifresi oda anahtarında yazar.</dd></div>
+        <div><dt>Adres</dt><dd>Örnek Mahallesi, Göl Yolu No: 12. Merkeze yürüyerek 15 dakika.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <h2>Oteliniz ya da pansiyonunuz için böyle bir site ister misiniz?</h2>
+    <p>Bu sayfa Karaca Design'ın örnek çalışmasıdır. Odalarınız, fiyatlarınız ve fotoğraflarınızla size göre baştan hazırlarız.</p>
+    <a class="dugme dugme--ak" href="/#iletisim">Ücretsiz teklif alın</a>
+  </footer>
+
+  <dialog class="takvim" aria-labelledby="t-baslik" data-takvim>
+    <div class="takvim__ust"><h2 id="t-baslik" data-t-baslik>Giriş gününüzü seçin</h2><button type="button" class="yuvarlak" aria-label="Takvimi kapatın" data-t-kapat><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="takvim__gez"><button type="button" class="yuvarlak" aria-label="Önceki ay" data-t-ay="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button><button type="button" class="yuvarlak" aria-label="Sonraki ay" data-t-ay="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></div>
+    <div class="aylar" data-aylar></div>
+    <div class="takvim__alt"><p data-t-ozet role="status"></p><button type="button" class="dugme" data-t-tamam>Tamam</button></div>
+  </dialog>
+</body>
+</html>

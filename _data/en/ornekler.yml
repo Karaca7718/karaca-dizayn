@@ -41,3 +41,11 @@ liste:
       - A lamp that lights up on arrival and switches off with a tap
       - Brief, solution, result and a measured drawing for each work
       - A contact form that lights a lamp as you fill it in
+  - ad: Sazlık
+    tur: Hotel and guesthouse (site in Turkish)
+    aciklama: Visitors pick their dates and see at once which room is free and what the stay costs. The lake view on the opening screen turns from morning to evening.
+    ozellikler:
+      - Calendar for arrival and departure days
+      - Free rooms and total price
+      - Nearest free nights when a room is taken
+      - Lake view by morning and evening

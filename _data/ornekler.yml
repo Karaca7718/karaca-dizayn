@@ -61,3 +61,15 @@ liste:
     renk: '#b08a63'
     gorsel: /assets/uploads/ornek-fanus.webp
     gorsel_mobil: /assets/uploads/ornek-fanus-mobil.webp
+  - ad: Sazlık
+    tur: Otel ve pansiyon
+    aciklama: Ziyaretçi tarihini seçer, hangi odanın boş olduğunu ve toplam tutarı hemen görür. Girişteki göl manzarası sabahtan akşama döner.
+    ozellikler:
+      - Giriş ve çıkış günü seçilen takvim
+      - Boş oda ve toplam fiyat hesabı
+      - Dolu tarihte en yakın boş geceyi gösterme
+      - Sabah ve akşam görünen manzara
+    link: /ornekler/sazlik/
+    renk: '#123b3d'
+    gorsel: /assets/uploads/ornek-sazlik.webp
+    gorsel_mobil: /assets/uploads/ornek-sazlik-mobil.webp

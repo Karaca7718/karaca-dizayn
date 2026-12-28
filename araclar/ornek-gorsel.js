@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
 const { execFileSync } = require('child_process');
 const KOK = path.join(__dirname, '..'), SITE = path.join(KOK, '_site');
-const HEPSI = ['kivrim', 'tutam', 'sini', 'perdah', 'fanus'], ORNEKLER = process.argv[2] ? HEPSI.filter((a) => a === process.argv[2]) : HEPSI; // tek örnek için: node araclar/ornek-gorsel.js fanus
+const HEPSI = ['kivrim', 'tutam', 'sini', 'perdah', 'fanus', 'sazlik'], ORNEKLER = process.argv[2] ? HEPSI.filter((a) => a === process.argv[2]) : HEPSI; // tek örnek için: node araclar/ornek-gorsel.js fanus
 const TUR = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 const CEVIR = `
 import sys
@@ -32,7 +32,7 @@ t.resize((260, 563), Image.LANCZOS).save(u + f'ornek-{ad}-mobil-260.webp', quali
       const cek = async (dosya, secenek) => {
         const p = await b.newPage(secenek);
         await p.goto(`http://127.0.0.1:${sunucu.address().port}/ornekler/${ad}/`, { waitUntil: 'networkidle' });
-        await p.addStyleTag({ content: '.serit{display:none!important}.giris{min-height:100svh!important}' }); // "Örnek tasarım" etiketi kartta zaten var
+        await p.addStyleTag({ content: '.serit{display:none!important}' + (ad === 'sazlik' ? ':root{--serit:0px}' : '.giris{min-height:100svh!important}') }); // "Örnek tasarım" etiketi kartta zaten var
         await p.waitForTimeout({ perdah: 3500, fanus: 3000 }[ad] || 800); // Perdah'ta ustura ilk geçişini bitirsin, Fanus'ta lamba yansın
         await p.screenshot({ path: `${gecici}/${dosya}.png` }); await p.close();
       };
