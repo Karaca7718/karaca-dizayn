@@ -19,7 +19,7 @@ GitHub Pages'te sunucu olmadığı için panel şifre yerine GitHub'ın verdiği
 1. https://github.com/settings/personal-access-tokens/new adresine git.
 2. **Token name:** `Portfolyo paneli`
 3. **Expiration:** istediğin bir süre seç (örneğin 1 yıl). Süre dolunca aynı adımlarla yenisini oluşturursun.
-4. **Repository access:** **Only select repositories** seç, listeden `MuhammedHmz1453.github.io` deposunu seç.
+4. **Repository access:** **Only select repositories** seç, listeden `karaca-dizayn` deposunu seç.
 5. **Permissions → Repository permissions → Contents:** **Read and write** seç.
 6. Sayfanın altındaki **Generate token**'a bas ve çıkan `github_pat_...` ile başlayan token'ı kopyala.
 7. Paneli aç, **Erişim Token'ı Kullanarak Giriş Yap** (*Sign In Using Access Token*) düğmesine bas ve token'ı yapıştır.
