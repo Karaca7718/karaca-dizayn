@@ -5,314 +5,324 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="darkreader-lock">
-  <meta name="theme-color" content="#0b0b0c">
+  <meta name="theme-color" content="#000000">
   <title>Karaca Design · Panel</title>
   <link rel="icon" href="/favicon.ico?v=6" sizes="48x48">
   <link rel="icon" href="/assets/favicon.png?v=6" type="image/png">
   <link rel="stylesheet" href="/css/fonts.css">
+  <script>
+    // Panel, ana site gibi siyah açılır. Hesap menüsündeki ayarlardan açık tema ayrıca seçilebilir.
+    try {
+      var tercih = JSON.parse(localStorage.getItem('sveltia-cms.prefs') || '{}') || {};
+      if (!tercih.theme || tercih.theme === 'auto') { tercih.theme = 'dark'; localStorage.setItem('sveltia-cms.prefs', JSON.stringify(tercih)); }
+      document.documentElement.dataset.theme = tercih.theme;
+    } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+  </script>
   <style>
     /* =========================================================
-       Panel teması: sitenin renkleri (koyu lacivert-mor zemin, mor vurgu),
-       Figtree yazı tipi ve ışıklı giriş ekranı.
+       Panel teması: ana sitenin renkleri (css/style.css "KOYU TEMA")
+       siyah zemin, beyaz yazı, gümüş ana düğme, şampanya bej vurgu.
        Sveltia CMS'in kendi renk değişkenleri ezilir; "html:root" seçicisi
        panelin sonradan eklenen stillerinden daha güçlü olsun diye.
        ========================================================= */
     html:root {
-      --sui-base-hue: 250;
+      --sui-base-hue: 240;
       --sui-font-family-default: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
       --sui-control-medium-border-radius: 10px;
       --sui-button-medium-border-radius: 10px;
       --sui-textbox-border-radius: 10px;
-      --hk-glow:
-        radial-gradient(40% 55% at 21% 19%, #291f58, transparent),
-        radial-gradient(40% 55% at 80% 70%, #1a295e, transparent);
+      --sui-focus-ring-color: var(--kd-vurgu);
+      --kd-dugme: linear-gradient(180deg, #fafafa 0%, #d4d4d8 55%, #b4b4bb 100%);
+      --kd-dugme-uzeri: linear-gradient(180deg, #ffffff 0%, #e4e4e7 55%, #c4c4ca 100%);
+      --kd-dugme-yazi: #0a0a0b;
+      --kd-dugme-kenar: #d4d4d8;
     }
 
-    /* Koyu tema */
+    /* Koyu tema (varsayılan) */
     html:root[data-theme="dark"] {
-      --sui-foreground-color-1-hsl: 250 30% 97%;
-      --sui-foreground-color-2-hsl: 250 20% 84%;
-      --sui-foreground-color-3-hsl: 250 14% 72%;
-      --sui-foreground-color-4-hsl: 250 12% 62%;
-      --sui-foreground-color-5-hsl: 250 10% 42%;
-      --sui-background-color-1-hsl: 250 45% 6%;
-      --sui-background-color-2-hsl: 250 40% 8%;
-      --sui-background-color-3-hsl: 250 34% 11%;
-      --sui-background-color-4-hsl: 250 30% 15%;
-      --sui-background-color-5-hsl: 250 28% 24%;
-      --sui-border-color-1-hsl: 250 22% 42%;
-      --sui-border-color-2-hsl: 250 26% 22%;
-      --sui-border-color-3-hsl: 250 28% 16%;
-      --sui-primary-accent-color-text: hsl(258 100% 80%);
-      --sui-primary-accent-color-light: hsl(258 90% 70%);
-      --sui-primary-accent-color: hsl(258 85% 64%);
-      --sui-primary-accent-color-dark: hsl(258 80% 56%);
-      --sui-primary-accent-color-translucent: hsl(258 90% 66% / 55%);
-      --sui-primary-accent-color-translucent-light: hsl(258 90% 66% / 35%);
-      --sui-hover-background-color: hsl(258 60% 70% / 10%);
-      --sui-selected-background-color: hsl(258 80% 66% / 20%);
-      --sui-active-background-color: hsl(258 80% 66% / 28%);
-      --hk-page: #0b0b0c;
-      --hk-title: #fafafa;
-      --hk-sub: rgba(244, 244, 245, .62);
+      color-scheme: dark;
+      --sui-foreground-color-1-hsl: 0 0% 100%;
+      --sui-foreground-color-2-hsl: 240 7% 91%;
+      --sui-foreground-color-3-hsl: 240 5% 72%;
+      --sui-foreground-color-4-hsl: 240 5% 62%;
+      --sui-foreground-color-5-hsl: 240 4% 44%;
+      --sui-background-color-1-hsl: 240 6% 8%;
+      --sui-background-color-2-hsl: 0 0% 0%;
+      --sui-background-color-3-hsl: 240 6% 5%;
+      --sui-background-color-4-hsl: 240 6% 11.5%;
+      --sui-background-color-5-hsl: 240 6% 19%;
+      --sui-border-color-1-hsl: 240 4% 42%;
+      --sui-border-color-2-hsl: 240 4% 21%;
+      --sui-border-color-3-hsl: 240 4% 13%;
+      --sui-primary-accent-color-text: #e2d5b8;
+      --sui-primary-accent-color-light: #efe4cc;
+      --sui-primary-accent-color: #d6c6a5;
+      --sui-primary-accent-color-dark: #b4a07a;
+      --sui-primary-accent-color-inverted: #14110a;
+      --sui-primary-accent-color-translucent: rgba(214, 198, 165, .5);
+      --sui-primary-accent-color-translucent-light: rgba(214, 198, 165, .28);
+      --sui-hover-background-color: rgba(255, 255, 255, .07);
+      --sui-selected-background-color: rgba(214, 198, 165, .13);
+      --sui-active-background-color: rgba(214, 198, 165, .2);
+      --kd-vurgu: #d6c6a5;
+      --kd-sayfa: #000;
+      --kd-kart: #0d0d0f;
+      --kd-kart-uzeri: #141417;
+      --kd-cizgi: rgba(255, 255, 255, .11);
+      --kd-simge-zemin: rgba(214, 198, 165, .08);
+      --kd-simge-cizgi: rgba(214, 198, 165, .22);
+      --kd-soluk: #a1a1aa;
+      --kd-baslik: linear-gradient(100deg, #ffffff 0%, #ffffff 40%, #efe4cc 70%, #d6c6a5 100%);
     }
 
-    /* Açık tema: sitenin açık temasındaki lila tonlar */
+    /* Açık tema (isteyen ayarlardan seçer): aynı gümüş ve bej, beyaz zeminde */
     html:root[data-theme="light"] {
-      --sui-foreground-color-1-hsl: 250 30% 8%;
-      --sui-foreground-color-2-hsl: 250 15% 24%;
-      --sui-foreground-color-3-hsl: 250 10% 36%;
-      --sui-foreground-color-4-hsl: 250 8% 46%;
-      --sui-foreground-color-5-hsl: 250 8% 66%;
+      color-scheme: light;
+      --sui-foreground-color-1-hsl: 240 6% 7%;
+      --sui-foreground-color-2-hsl: 240 5% 20%;
+      --sui-foreground-color-3-hsl: 240 4% 34%;
+      --sui-foreground-color-4-hsl: 240 4% 42%;
+      --sui-foreground-color-5-hsl: 240 4% 62%;
       --sui-background-color-1-hsl: 0 0% 100%;
-      --sui-background-color-2-hsl: 250 60% 98.5%;
-      --sui-background-color-3-hsl: 250 45% 96%;
-      --sui-background-color-4-hsl: 250 40% 93%;
-      --sui-background-color-5-hsl: 250 40% 87%;
-      --sui-border-color-1-hsl: 250 15% 62%;
-      --sui-border-color-2-hsl: 250 25% 80%;
-      --sui-border-color-3-hsl: 250 30% 89%;
-      --sui-primary-accent-color-text: hsl(258 70% 46%);
-      --sui-primary-accent-color-light: hsl(258 75% 60%);
-      --sui-primary-accent-color: hsl(258 72% 54%);
-      --sui-primary-accent-color-dark: hsl(258 72% 47%);
-      --sui-primary-accent-color-translucent: hsl(258 75% 55% / 50%);
-      --sui-primary-accent-color-translucent-light: hsl(258 75% 55% / 30%);
-      --sui-hover-background-color: hsl(258 70% 60% / 8%);
-      --sui-selected-background-color: hsl(258 75% 60% / 14%);
-      --sui-active-background-color: hsl(258 75% 60% / 22%);
-      --hk-page: #eeedf8;
-      --hk-title: #09090b;
-      --hk-sub: rgba(9, 9, 11, .6);
-      --hk-glow:
-        radial-gradient(40% 55% at 21% 19%, #d9cefd, transparent),
-        radial-gradient(40% 55% at 80% 70%, #c9d9fd, transparent);
+      --sui-background-color-2-hsl: 40 14% 97.5%;
+      --sui-background-color-3-hsl: 40 10% 95%;
+      --sui-background-color-4-hsl: 40 9% 91%;
+      --sui-background-color-5-hsl: 40 8% 84%;
+      --sui-border-color-1-hsl: 240 3% 52%;
+      --sui-border-color-2-hsl: 40 6% 78%;
+      --sui-border-color-3-hsl: 40 8% 87%;
+      --sui-primary-accent-color-text: #6b5628;
+      --sui-primary-accent-color-light: #94793e;
+      --sui-primary-accent-color: #7d6532;
+      --sui-primary-accent-color-dark: #665125;
+      --sui-primary-accent-color-inverted: #fff;
+      --sui-primary-accent-color-translucent: rgba(125, 101, 50, .45);
+      --sui-primary-accent-color-translucent-light: rgba(125, 101, 50, .25);
+      --sui-hover-background-color: rgba(20, 17, 10, .06);
+      --sui-selected-background-color: rgba(180, 160, 122, .24);
+      --sui-active-background-color: rgba(180, 160, 122, .34);
+      --kd-vurgu: #7d6532;
+      --kd-sayfa: #fff;
+      --kd-kart: #fff;
+      --kd-kart-uzeri: #fbfaf7;
+      --kd-cizgi: rgba(20, 17, 10, .16);
+      --kd-simge-zemin: rgba(180, 160, 122, .16);
+      --kd-simge-cizgi: rgba(125, 101, 50, .28);
+      --kd-soluk: #55555c;
+      --kd-baslik: linear-gradient(100deg, #0a0a0b 0%, #0a0a0b 45%, #7d6532 100%);
+      --kd-dugme: linear-gradient(180deg, #2b2b2f 0%, #111113 100%);
+      --kd-dugme-uzeri: linear-gradient(180deg, #3a3a40 0%, #1b1b1f 100%);
+      --kd-dugme-yazi: #fff;
+      --kd-dugme-kenar: #111113;
     }
+    html, body { background: var(--kd-sayfa); }
+    ::selection { background: #c0c0c6; color: #000; }
 
-    /* Ana düğmeler (Kaydet, Giriş yap...): mordan laciverte geçişli */
-    html body .sui.button.primary:not(:disabled) {
-      background-image: linear-gradient(135deg, hsl(262 85% 63%), hsl(232 80% 58%));
-      border-color: transparent;
-      color: #fff;
-      box-shadow: 0 8px 20px -10px hsl(258 90% 55% / .8);
-      transition: filter .2s, box-shadow .2s, transform .2s;
+    /* Ana düğmeler (Kaydet, Yükle, Giriş yap...): sitedeki gümüş düğme */
+    html body .sui.button.primary:not(:disabled),
+    .app-shell img.logo + h1 ~ .buttons .sui.button:only-of-type {
+      border-color: var(--kd-dugme-kenar);
+      background: var(--kd-dugme);
+      color: var(--kd-dugme-yazi);
+      font-weight: 650;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 10px 26px -14px rgba(255, 255, 255, .3);
+      transition: box-shadow .2s;
     }
-    html body .sui.button.primary:not(:disabled):hover {
-      filter: brightness(1.08);
-      box-shadow: 0 10px 26px -10px hsl(258 90% 55% / .95);
+    html body .sui.button.primary:not(:disabled) .sui.icon { color: inherit; }
+    html body .sui.button.primary:not(:disabled):hover,
+    .app-shell img.logo + h1 ~ .buttons .sui.button:only-of-type:hover {
+      border-color: #e4e4e7;
+      background: var(--kd-dugme-uzeri);
+      color: var(--kd-dugme-yazi);
     }
+    html[data-theme="light"] body .sui.button.primary:not(:disabled) { box-shadow: none; border-color: #111113; }
 
-    /* ---------- Site içeriği: bölüm kartları ----------
-       Paneldeki dosya listesi (tablo) renkli, simgeli ve açıklamalı kartlara dönüşür.
-       Açıklamalar ve renkler sırayla verilir; sıra config.yml'deki "files" sırasıyla aynı:
-       1 Giriş, 2 Hakkımda, 3 Hizmetler, 4 Projeler, 5 Yetenekler, 6 Fiyatlandırma,
-       7 SSS, 8 İletişim. */
-    html body .list-container .list-view {
-      padding: 8px clamp(16px, 2.4vw, 28px) 32px;
-    }
-    html body .list-container .list-view .sui.grid {
+    /* Açılan pencere ve menüler: dolu zemin, ince kenar (arkadaki yazılar karışmasın) */
+    html:root[data-theme="dark"] { --sui-primary-background-color-translucent: #0b0b0c; --sui-secondary-background-color-translucent: #111113; --sui-tertiary-background-color-translucent: #18181b; }
+    html:root[data-theme="light"] { --sui-primary-background-color-translucent: #fbfaf8; --sui-secondary-background-color-translucent: #fff; --sui-tertiary-background-color-translucent: #f1efea; }
+    html:root { --sui-dialog-content-border-radius: 16px; --sui-modal-border-width: 1px; }
+
+    /* Arama kutusunun sınırı belli olsun */
+    html body .toolbar-wrapper .sui.search-bar input { border: 1px solid var(--kd-cizgi); }
+
+    /* Seçili bölüm: simgesi bej */
+    html body .sui.treeitem[aria-selected="true"] .sui.icon,
+    html body .sui.select-button[aria-checked="true"] .sui.icon { color: var(--kd-vurgu); }
+
+    /* ---------- Bölüm kartları (Site içeriği ve English) ----------
+       Paneldeki dosya listesi (tablo), simgeli ve açıklamalı kartlara dönüşür.
+       Açıklamalar aşağıdaki betikten, kartın adına göre gelir; config.yml'de
+       sıra değişse de karışmaz. Blog ve hizmet sayfaları düz liste olarak kalır. */
+    html[data-gorunum="kart"] body .list-container .list-view { padding: 10px clamp(14px, 2.4vw, 28px) 32px; }
+    html[data-gorunum="kart"] body .list-view .sui.grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+      gap: 14px;
       width: 100%;
     }
-    html body .list-container .list-view .sui.grid-row {
-      --c: 258;
-      --ic: 76%;
+    html[data-gorunum="kart"] body .list-view .sui.grid-row {
       position: relative;
       display: flex;
       align-items: flex-start;
       height: auto;
-      min-height: 150px;
-      padding: 22px 22px 22px;
-      border: 1px solid hsl(var(--sui-border-color-3-hsl));
-      border-radius: 18px;
-      background:
-        radial-gradient(120% 90% at 0% 0%, hsl(var(--c) 85% 62% / 13%), transparent 60%),
-        hsl(var(--sui-background-color-2-hsl));
+      min-height: 158px;
+      padding: 20px;
+      border: 1px solid var(--kd-cizgi);
+      border-radius: 16px;
+      background: var(--kd-kart);
       cursor: pointer;
-      transition: transform .3s cubic-bezier(.2, .7, .2, 1), border-color .3s, box-shadow .3s;
+      transition: transform .3s cubic-bezier(.2, .7, .2, 1), border-color .25s, background-color .25s;
     }
-    html:root[data-theme="light"] .list-container .list-view .sui.grid-row { --ic: 42%; }
-    html body .list-container .list-view .sui.grid-row:hover {
-      transform: translateY(-3px);
-      border-color: hsl(var(--c) 80% 65% / 55%);
-      box-shadow: 0 18px 36px -20px hsl(var(--c) 90% 55% / .7);
+    html[data-gorunum="kart"] body .list-view .sui.grid-row:hover {
+      transform: translateY(-2px);
+      border-color: var(--kd-vurgu);
+      background: var(--kd-kart-uzeri);
     }
-    html body .list-container .list-view .sui.grid-row:focus-visible {
-      outline: 2px solid hsl(var(--c) 85% 65%);
-      outline-offset: 2px;
+    html[data-gorunum="kart"] body .list-view .sui.grid-row:focus-visible { outline: 2px solid var(--kd-vurgu); outline-offset: 3px; }
+    html[data-gorunum="kart"] body .list-view .sui.grid-row .sui.grid-cell { display: block; height: auto; padding: 0; border: 0; background: none; }
+    html[data-gorunum="kart"] body .list-view .grid-cell.title { flex: 1; min-width: 0; white-space: normal; overflow: visible; }
+    html[data-gorunum="kart"] body .list-view .grid-cell.status { position: absolute; right: 50px; top: 20px; }
+    html[data-gorunum="kart"] body .list-view .grid-cell.title .label { flex-direction: column; align-items: flex-start; gap: 14px; height: auto; }
+    html[data-gorunum="kart"] body .list-view .grid-cell.title .sui.icon {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--kd-simge-zemin);
+      box-shadow: inset 0 0 0 1px var(--kd-simge-cizgi);
+      color: var(--kd-vurgu);
+      font-size: 22px;
     }
-    html body .list-container .list-view .sui.grid-row .sui.grid-cell {
-      display: block;
-      height: auto;
-      padding: 0;
-      border: 0;
-      background: none;
-    }
-    html body .list-container .list-view .sui.grid-row .grid-cell.title { flex: 1; min-width: 0; white-space: normal; overflow: visible; }
-    html body .list-container .list-view .sui.grid-row .grid-cell.status { position: absolute; right: 52px; top: 22px; }
-    html body .list-container .list-view .sui.grid-row .grid-cell.title .label {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 16px;
-      height: auto;
-    }
-    html body .list-container .list-view .sui.grid-row .grid-cell.title .sui.icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
-      background: hsl(var(--c) 85% 62% / 16%);
-      box-shadow: inset 0 0 0 1px hsl(var(--c) 85% 70% / 22%);
-      color: hsl(var(--c) 85% var(--ic));
-      font-size: 24px;
-    }
-    html body .list-container .list-view .sui.grid-row .grid-cell.title .label > .sui.truncated-text {
+    html[data-gorunum="kart"] body .list-view .grid-cell.title .label > .sui.truncated-text {
       font-size: 1.0625rem;
       font-weight: 700;
       letter-spacing: -0.01em;
       color: hsl(var(--sui-foreground-color-1-hsl));
     }
-    /* Kartın altındaki kısa açıklama */
-    html body .list-container .list-view .sui.grid-row .grid-cell.title::after {
-      content: var(--aciklama, "");
+    html[data-gorunum="kart"] body .list-view .grid-cell.title .label[data-aciklama]::after {
+      content: attr(data-aciklama);
       display: block;
-      margin-top: 6px;
+      margin-top: -8px;
       max-width: 40ch;
       white-space: normal;
       overflow: visible;
-      text-overflow: clip;
       font-size: .875rem;
       line-height: 1.5;
-      color: hsl(var(--sui-foreground-color-3-hsl));
+      color: var(--kd-soluk);
     }
     /* Sağ üstte "aç" oku */
-    html body .list-container .list-view .sui.grid-row::after {
+    html[data-gorunum="kart"] body .list-view .sui.grid-row::after {
       content: "arrow_forward";
       position: absolute;
-      top: 22px;
-      right: 20px;
+      top: 20px;
+      right: 18px;
       font-family: "Material Symbols Outlined";
       font-size: 20px;
       line-height: 1;
-      color: hsl(var(--sui-foreground-color-4-hsl));
-      transition: transform .3s cubic-bezier(.2, .7, .2, 1), color .3s;
+      color: var(--kd-soluk);
+      transition: transform .3s cubic-bezier(.2, .7, .2, 1), color .25s;
     }
-    html body .list-container .list-view .sui.grid-row:hover::after {
-      transform: translateX(3px);
-      color: hsl(var(--c) 85% var(--ic));
-    }
-    html:not([data-koleksiyon="site_en"]) body .list-container .list-view .sui.grid-row:nth-child(1) { --c: 258; --aciklama: "Adın, giriş yazısı, sekme başlığı ve en alttaki tanıtım cümlesi."; }
-    html:not([data-koleksiyon="site_en"]) body .list-container .list-view .sui.grid-row:nth-child(2) { --c: 205; --aciklama: "Hakkımda yazısı ve konum, diller gibi kısa bilgiler."; }
-    html:not([data-koleksiyon="site_en"]) body .list-container .list-view .sui.grid-row:nth-child(3) { --c: 280; --aciklama: "Kurumsal site, e-ticaret, işletme sitesi, site yenileme."; }
-    html:not([data-koleksiyon="site_en"]) body .list-container .list-view .sui.grid-row:nth-child(4) { --c: 330; --aciklama: "Proje kartları: ad, açıklama, özellikler, ekran görüntüsü ve canlı link."; }
-    html:not([data-koleksiyon="site_en"]) body .list-container .list-view .sui.grid-row:nth-child(5) { --c: 168; --aciklama: "Kök saldı, büyüyor ve filizleniyor listeleri."; }
-    html:not([data-koleksiyon="site_en"]) body .list-container .list-view .sui.grid-row:nth-child(6) { --c: 140; --aciklama: "Başlangıç, Profesyonel ve Premium paketleri ve fiyatları."; }
-    html:not([data-koleksiyon="site_en"]) body .list-container .list-view .sui.grid-row:nth-child(7) { --c: 230; --aciklama: "Sık sorulan sorular ve cevapları."; }
-    html:not([data-koleksiyon="site_en"]) body .list-container .list-view .sui.grid-row:nth-child(8) { --c: 38; --aciklama: "Teklif formu başlığı, e-posta, WhatsApp ve sosyal medya linklerin."; }
+    html[data-gorunum="kart"] body .list-view .sui.grid-row:hover::after { transform: translateX(3px); color: var(--kd-vurgu); }
     @media (prefers-reduced-motion: reduce) {
-      html body .list-container .list-view .sui.grid-row,
-      html body .list-container .list-view .sui.grid-row::after { transition: none; }
-      html body .list-container .list-view .sui.grid-row:hover,
-      html body .list-container .list-view .sui.grid-row:hover::after { transform: none; }
+      html[data-gorunum="kart"] body .list-view .sui.grid-row,
+      html[data-gorunum="kart"] body .list-view .sui.grid-row::after { transition: none; }
+      html[data-gorunum="kart"] body .list-view .sui.grid-row:hover,
+      html[data-gorunum="kart"] body .list-view .sui.grid-row:hover::after { transform: none; }
     }
 
-    /* ---------- Giriş ekranı ---------- */
-    /* Sitenin arka planı: koyu zemin, sol üstte mor ve sağ altta mavi ışık */
-    body:has(.app-shell img.logo + h1) {
-      background: var(--hk-glow), var(--hk-page);
-      background-attachment: fixed;
+    /* ---------- Giriş ekranı: ana sitenin girişindeki ince çizgili zemin ---------- */
+    body:has(.app-shell img.logo + h1)::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url("/assets/zemin.svg") center / cover no-repeat;
+      opacity: .42;
+      pointer-events: none;
     }
+    html[data-theme="light"] body:has(.app-shell img.logo + h1)::before { opacity: .9; filter: brightness(.6); }
+    @media (max-width: 767px) { body:has(.app-shell img.logo + h1)::before { background-image: url("/assets/zemin-tel.svg"); } }
     body:has(.app-shell img.logo + h1) .app-shell,
     body:has(.app-shell img.logo + h1) .app-shell > *,
-    body:has(.app-shell img.logo + h1) .app-shell .main {
-      background: transparent !important;
-    }
-    .app-shell img.logo:has(+ h1) {
-      width: 112px;
-      height: 112px;
-      border-radius: 26px;
-      filter: drop-shadow(0 18px 40px hsl(258 90% 50% / .45));
-    }
-    .app-shell img.logo + h1 {
-      margin-top: 22px;
+    body:has(.app-shell img.logo + h1) .app-shell .main { background: transparent !important; }
+    .app-shell img.logo:has(+ h1) { width: 104px; height: 104px; border-radius: 50%; box-shadow: 0 0 0 1px var(--kd-simge-cizgi), 0 0 0 9px rgba(214, 198, 165, .05); }
+    html body .app-shell img.logo + h1 {
+      margin-top: 24px;
       text-align: center;
-      font-family: "Figtree", system-ui, sans-serif;
-      font-size: clamp(1.6rem, 4vw, 2.1rem);
+      font-size: clamp(1.9rem, 4.4vw, 2.6rem);
       font-weight: 750;
-      letter-spacing: -0.02em;
-      color: var(--hk-title);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      background: var(--kd-baslik);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
     }
     /* Başlığın altına kısa bir açıklama */
     .app-shell img.logo + h1::after {
-      content: "Sitenin yazılarını, projelerini ve fotoğraflarını buradan düzenle.";
+      content: "Sitenizin yazılarını, projelerini ve görsellerini buradan düzenleyin.";
       display: block;
       max-width: 34ch;
-      margin: 10px auto 0;
-      font-size: 1rem;
+      margin: 12px auto 0;
+      font-size: 1.0625rem;
       font-weight: 400;
       line-height: 1.5;
       letter-spacing: 0;
-      color: var(--hk-sub);
+      color: var(--kd-soluk);
+      -webkit-text-fill-color: var(--kd-soluk);
     }
-    .app-shell img.logo + h1 ~ .buttons .sui.button {
-      height: 44px;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 600;
-    }
-    .app-shell img.logo + h1 ~ .buttons .sui.button:not(.primary) {
-      background: hsl(250 40% 50% / 8%);
-      border-color: hsl(250 40% 70% / 22%);
-      color: var(--hk-title);
-    }
-    /* Canlı sitede tek giriş yolu token: o düğme de ana düğme gibi görünsün */
-    .app-shell img.logo + h1 ~ .buttons .sui.button:not(.primary):only-of-type {
-      background: linear-gradient(135deg, hsl(262 85% 63%), hsl(232 80% 58%));
-      border-color: transparent;
-      color: #fff;
-      box-shadow: 0 8px 20px -10px hsl(258 90% 55% / .8);
-      transition: filter .2s, box-shadow .2s;
-    }
-    .app-shell img.logo + h1 ~ .buttons .sui.button:not(.primary):only-of-type:hover {
-      filter: brightness(1.08);
-      box-shadow: 0 10px 26px -10px hsl(258 90% 55% / .95);
+    .app-shell img.logo + h1 ~ .buttons .sui.button { height: 48px; padding-inline: 22px; border-radius: 12px; font-size: 1rem; font-weight: 650; }
+    .app-shell img.logo + h1 ~ .buttons .sui.button:not(.primary):not(:only-of-type) {
+      border-color: var(--kd-cizgi);
+      background: rgba(128, 128, 136, .1);
+      color: hsl(var(--sui-foreground-color-1-hsl));
     }
 
     /* Giriş ekranı yumuşakça belirsin */
     @media (prefers-reduced-motion: no-preference) {
       .app-shell img.logo:has(+ h1),
       .app-shell img.logo + h1,
-      .app-shell img.logo + h1 ~ * {
-        animation: hk-rise .8s cubic-bezier(.2, .7, .2, 1) both;
-      }
-      .app-shell img.logo + h1 { animation-delay: .08s; }
-      .app-shell img.logo + h1 ~ * { animation-delay: .16s; }
-      @keyframes hk-rise {
-        from { opacity: 0; transform: translateY(14px); }
-        to { opacity: 1; transform: none; }
-      }
+      .app-shell img.logo + h1 ~ * { animation: hk-rise .7s cubic-bezier(.2, .7, .2, 1) both; }
+      .app-shell img.logo + h1 { animation-delay: .06s; }
+      .app-shell img.logo + h1 ~ * { animation-delay: .12s; }
+      @keyframes hk-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
     }
-    /* İngilizce site (English) bölümündeki kartlar: sıra config.yml'deki site_en "files" sırasıyla aynı */
-    html[data-koleksiyon="site_en"] body .list-container .list-view .sui.grid-row:nth-child(1) { --c: 258; --aciklama: "İngilizce giriş yazısı, başlık, durum satırı ve alt bilgi."; }
-    html[data-koleksiyon="site_en"] body .list-container .list-view .sui.grid-row:nth-child(2) { --c: 205; --aciklama: "İngilizce Hakkımda yazısı ve kısa bilgiler."; }
-    html[data-koleksiyon="site_en"] body .list-container .list-view .sui.grid-row:nth-child(3) { --c: 280; --aciklama: "Hizmetlerin İngilizce adları, açıklamaları ve maddeleri."; }
-    html[data-koleksiyon="site_en"] body .list-container .list-view .sui.grid-row:nth-child(4) { --c: 330; --aciklama: "Projelerin İngilizce açıklamaları ve özellikleri."; }
-    html[data-koleksiyon="site_en"] body .list-container .list-view .sui.grid-row:nth-child(5) { --c: 140; --aciklama: "Paketlerin İngilizce adları, fiyatları ve maddeleri."; }
-    html[data-koleksiyon="site_en"] body .list-container .list-view .sui.grid-row:nth-child(6) { --c: 230; --aciklama: "İngilizce sık sorulan sorular."; }
-    html[data-koleksiyon="site_en"] body .list-container .list-view .sui.grid-row:nth-child(7) { --c: 38; --aciklama: "İngilizce teklif formu başlığı ve yazısı."; }
   </style>
 </head>
 <body>
   <!-- Yönetim paneli: Sveltia CMS. Ayarlar aynı klasördeki config.yml dosyasında, tema yukarıda. -->
   <script>
-    // Hangi bölüm (Türkçe ya da İngilizce) açık? Kart açıklamaları buna göre seçilir.
     (function () {
-      var guncelle = function () {
-        var m = location.hash.match(/collections\/([^/?]+)/);
-        document.documentElement.dataset.koleksiyon = m ? m[1] : '';
+      // Kartların kısa açıklamaları: soldaki ad, config.yml'deki "label" ile aynı olmalı
+      var ACIKLAMA = {
+        'Giriş ve genel bilgiler': 'Ana başlık, giriş yazısı, Google başlığı ve en alttaki tanıtım.',
+        'Hakkımda': 'Hakkımda yazısı; konum ve diller gibi kısa bilgiler.',
+        'Hizmetler': 'Kurumsal site, e-ticaret, işletme sitesi ve site yenileme.',
+        'Projeler': 'Proje kartları: ad, açıklama, ekran görüntüsü ve canlı link.',
+        'Örnek tasarımlar': 'Hayali işletmeler için hazırlanan örnek siteler.',
+        'Yetenekler': 'Bildiğiniz ve öğrendiğiniz teknolojiler.',
+        'Neden ben?': '“Neden Karaca Design?” bölümündeki maddeler.',
+        'Nasıl çalışıyoruz?': 'İlk mesajdan yayına kadar çalışma adımları.',
+        'Müşteri yorumları': 'Yalnızca gerçek ve izinli yorumlar. Boşsa bölüm görünmez.',
+        'Paketlerim': 'Başlangıç, Profesyonel ve Premium paketleri, fiyatlar ve ek hizmetler.',
+        'Hız puanları': 'Sitedeki Google hız puanları.',
+        'SSS': 'Sık sorulan sorular ve cevapları.',
+        'İletişim': 'Teklif formu, e-posta, WhatsApp ve sosyal medya linkleri.'
       };
+      var kok = document.documentElement, bekliyor = false;
+      var guncelle = function () {
+        bekliyor = false;
+        var m = location.hash.match(/collections\/([^/?]+)/), ad = m ? m[1] : '';
+        kok.dataset.gorunum = ad === 'site' || ad === 'site_en' ? 'kart' : 'liste';
+        if (kok.dataset.gorunum !== 'kart') return;
+        document.querySelectorAll('.list-view .grid-row').forEach(function (satir) {
+          var etiket = satir.querySelector('.title .label'), yazi = etiket && etiket.querySelector('.truncated-text'), a = yazi && ACIKLAMA[yazi.textContent.trim().replace(/ \(English\)$/, '')];
+          if (!a) { if (etiket) etiket.removeAttribute('data-aciklama'); return; }
+          if (etiket.dataset.aciklama !== a) etiket.dataset.aciklama = a;
+        });
+      };
+      var iste = function () { if (!bekliyor) { bekliyor = true; requestAnimationFrame(guncelle); } };
       window.addEventListener('hashchange', guncelle);
+      new MutationObserver(iste).observe(document.body, { childList: true, subtree: true });
       guncelle();
     })();
   </script>
