@@ -93,4 +93,4 @@ E-posta adresini panelden değiştirirsen yeni adres için de bir kere onay gere
 
 İletişim formunda, mesaj gönderilmeden önce işaretlenmesi gereken bir KVKK onay kutusu vardır; onay bilgisi gelen e-postada "KVKK onayı" satırında görünür.
 
-Metinler sitenin bugünkü işleyişine göre yazıldı: çerez yok, sadece tema tercihi tarayıcıda saklanıyor, yazı tipleri sitenin kendi sunucusundan geliyor (`assets/fonts`, `css/fonts.css`), form Web3Forms ile Gmail'e gidiyor, site Vercel'de barındırılıyor. Siteye analiz (analytics), reklam, yeni bir form servisi gibi bir şey eklenirse bu üç metnin de güncellenmesi gerekir.
+Metinler sitenin bugünkü işleyişine göre yazıldı: çerez yok, tarayıcıda yalnızca tema ve "beni sayma" tercihi saklanıyor, ziyaretçiler Vercel Web Analytics ile çerezsiz sayılıyor (`js/sayac.js`), yazı tipleri sitenin kendi sunucusundan geliyor (`assets/fonts`, `css/fonts.css`), form Web3Forms ile Gmail'e gidiyor, site Vercel'de barındırılıyor. Siteye reklam, başka bir analiz aracı, yeni bir form servisi gibi bir şey eklenirse bu üç metnin de güncellenmesi gerekir.

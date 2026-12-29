@@ -6,7 +6,7 @@ title: Çerez Politikası
 kisa_ad: Çerez Politikası
 sira: 2
 permalink: /cerez-politikasi/
-guncelleme: 23 Aralık 2026
+guncelleme: 30 Aralık 2026
 aciklama: Bu sitede çerez ve benzeri tarayıcı depolama teknolojilerinin nasıl kullanıldığına dair bilgiler.
 ---
 {%- assign eposta = site.data.iletisim.eposta -%}
@@ -16,7 +16,8 @@ Bu politika, **{{ site.url | remove: "https://" }}** adresindeki sitede ("Site")
 ## Kısaca
 
 - Site **çerez kullanmaz**.
-- Reklam, ziyaretçi analizi (analytics), sosyal medya eklentisi ya da sizi siteler arasında takip eden hiçbir araç yoktur.
+- Reklam, sosyal medya eklentisi ya da sizi siteler arasında takip eden hiçbir araç yoktur.
+- Siteye kaç kişinin girdiği **çerez kullanılmadan ve kimliğiniz belirlenmeden** sayılır. İstemezseniz [aşağıdaki düğmeyle](#sayac) kapatabilirsiniz.
 - Açık veya koyu tema seçiminiz, **siz tema düğmesine bastığınızda** tarayıcınızda saklanır. Teklif formunda yarım kalan yazınız da sekme açık kaldığı sürece kendi tarayıcınızda durur.
 - Bu yüzden sitede çerez onay penceresi gösterilmez.
 
@@ -29,12 +30,24 @@ Bu politika, **{{ site.url | remove: "https://" }}** adresindeki sitede ("Site")
 | Ad | Tür | Ne işe yarar | Ne kadar kalır |
 |---|---|---|---|
 | `tema` | Yerel depolama (localStorage) | Seçtiğiniz temayı (açık/koyu) hatırlar; değeri yalnızca `acik` ya da `koyu` olur | Siz tarayıcınızdan silene kadar |
+| `sayma` | Yerel depolama (localStorage) | Ziyaretçi sayacını kapattığınızı hatırlar; değeri yalnızca `1` olur | Siz sayacı yeniden açana ya da tarayıcınızdan silene kadar |
 
-Bu kayıt yalnızca sizin tarayıcınızda durur, bana ya da başka birine gönderilmez ve kimliğinizi belirleyen bir bilgi içermez. Tema düğmesine hiç basmazsanız oluşturulmaz. Tamamen sizin isteğinizle oluşan bu işlevsel kayıt için ayrıca onay istenmez.
+Bu kayıtlar yalnızca sizin tarayıcınızda durur, bana ya da başka birine gönderilmez ve kimliğinizi belirleyen bir bilgi içermez. İlgili düğmeye hiç basmazsanız oluşturulmaz. Tamamen sizin isteğinizle oluşan bu işlevsel kayıtlar için ayrıca onay istenmez.
 
 Site ayrıca sayfanın en güncel sürümünü kendiliğinden yükleyebilmek için tarayıcınızın oturum depolamasına (sessionStorage) kısa süreliğine bir sürüm numarası yazar; dil değiştirdiğinizde de geçiş animasyonu için bir saniyeden kısa süreliğine bir kayıt tutulur. Bu kayıtlar kişisel veri içermez ve sekmeyi kapattığınızda silinir.
 
 Teklif formuna yazmaya başladığınızda, sayfa yenilenirse yazdıklarınız kaybolmasın diye mesajınız ile seçtiğiniz hizmet ve paket oturum depolamasında (`teklif-taslak`) tutulur. Adınız ve e-posta adresiniz bu kayda yazılmaz. Kayıt yalnızca sizin tarayıcınızda durur; formu gönderdiğinizde ya da sekmeyi kapattığınızda silinir.
+
+## Ziyaretçi sayacı
+{: #sayac}
+
+Siteye kaç kişinin girdiğini ve hangi sayfaların okunduğunu görebilmek için, sitenin barındırıldığı Vercel'in **Web Analytics** hizmeti kullanılır. Bu hizmet tarayıcınıza çerez yazmaz. Ziyaretçiler, tarayıcının gönderdiği istekten üretilen ve 24 saat sonra silinen bir kodla sayılır; bu kod sizi başka sitelerde takip etmek için kullanılamaz.
+
+- **Kaydedilenler:** açılan sayfa, tarih ve saat, geldiğiniz site (örneğin Google), yaklaşık konum (ülke, bölge, şehir), cihaz türü, işletim sistemi ve tarayıcı.
+- **Kaydedilmeyenler:** adınız, e-posta adresiniz, forma yazdıklarınız ve IP adresiniz istatistiklerde yer almaz.
+- Tarayıcınız "beni izleme" (Do Not Track ya da Global Privacy Control) sinyali gönderiyorsa sayılmazsınız.
+
+<p class="sayac-ayar"><button class="lg-btn" type="button" data-sayac data-sayma="Bu tarayıcıyı sayma" data-say="Bu tarayıcıyı yeniden say" hidden>Bu tarayıcıyı sayma</button> <span role="status" data-sayac-durum data-acik="Sayaç bu tarayıcıda açık." data-kapali="Sayaç bu tarayıcıda kapalı, ziyaretleriniz sayılmıyor." data-hata="Tarayıcınız bu tercihi saklamaya izin vermiyor."></span></p>
 
 ## Üçüncü taraflar
 

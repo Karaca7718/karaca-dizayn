@@ -6,7 +6,7 @@ title: Privacy Notice (KVKK)
 kisa_ad: Privacy Notice (KVKK)
 sira: 1
 permalink: /en/privacy-notice/
-guncelleme: 20 December 2026
+guncelleme: 30 December 2026
 aciklama: Privacy notice on how personal data is processed on this website under the Turkish Personal Data Protection Law No. 6698 (KVKK).
 ---
 {%- assign g = site.data.genel -%}
@@ -35,26 +35,28 @@ Contact: <a class="legal__mail" href="mailto:{{ eposta }}" data-copy-email title
 | Contact | Phone number, WhatsApp profile name and your messages | When you write to me on WhatsApp |{% endif %}
 | Request and correspondence | The content of your message and any other information you send me | When you fill in the contact form or send an email |
 | Transaction security | IP address, browser and device information, page visited, date and time | Automatically, in the hosting provider's server logs, when you visit the Site |
+| Visit statistics | Page opened, date and time, referring site, approximate location (country, region, city), device type, operating system and browser | When you visit the Site, without being linked to your identity and without cookies |
 
 Please **do not share personal data that is not necessary** in your message, especially **special categories of personal data** such as health, religion or political opinions.
 
-The Site does not use membership, payments, advertising, visitor analytics or tracking cookies. For details, see the [Cookie Policy]({{ '/en/cookie-policy/' | relative_url }}).
+The Site does not use membership, payments, advertising or tracking cookies. Visit statistics are collected without cookies; for details and the button to turn them off, see the [Cookie Policy]({{ '/en/cookie-policy/' | relative_url }}#sayac).
 
 ## 3. Purposes of processing
 
 - To receive, read and reply to the messages you send through the contact form or by email,
 - To evaluate your website quote requests, prepare a quote for you and conduct project discussions,
 - To keep the Site secure and running without interruption; to detect and prevent errors, misuse and unwanted messages (spam),
+- To see, through aggregated statistics, how much the Site is visited and which pages are read, and to improve it,
 - To fulfil legal obligations and respond to lawful requests from competent authorities.
 
 ## 4. Legal grounds and method of collection
 
-Your personal data is collected **electronically** through the contact form, email{% if site.data.iletisim.whatsapp and site.data.iletisim.whatsapp != "" %} and WhatsApp{% endif %}, and **automatically** through the hosting provider's server logs when you visit the Site.
+Your personal data is collected **electronically** through the contact form, email{% if site.data.iletisim.whatsapp and site.data.iletisim.whatsapp != "" %} and WhatsApp{% endif %}, and **automatically** through the hosting provider's server logs and the visitor counter when you visit the Site.
 
 Your data is processed on the following legal grounds listed in Article 5 of the KVKK:
 
 - **Establishment or performance of a contract (Art. 5/2-c):** data necessary to conduct discussions about your quote request and your project,
-- **Legitimate interest (Art. 5/2-f):** data necessary to reply to your messages and keep the Site secure, provided that it does not harm your fundamental rights and freedoms,
+- **Legitimate interest (Art. 5/2-f):** data necessary to reply to your messages, keep the Site secure and measure how much it is visited, provided that it does not harm your fundamental rights and freedoms,
 - **Legal obligation (Art. 5/2-ç):** where required by law,
 - **Explicit consent (Art. 9):** the explicit consent you give with the checkbox on the form for the transfer abroad of the data you send through the contact form.
 
@@ -66,7 +68,7 @@ Your personal data is not sold, rented or shared with anyone for advertising. It
 |---|---|---|
 | Web3Forms (web3forms.com) | Forwarding the message from the contact form to my email address | Name, email address, message, IP address |
 | Google LLC (Gmail) | Email inbox; receiving, storing and replying to messages | Name, email address, message and correspondence |
-| Vercel Inc. | Hosting the Site | Server logs (IP address, browser information, page visited, date and time) |
+| Vercel Inc. | Hosting the Site and visit statistics | Server logs (IP address, browser information, page visited, date and time) and the visit statistics listed in section 2 |
 | GitHub, Inc. | Storing the Site's files and publishing the copy of the Site on GitHub Pages | Server logs when you visit the GitHub Pages copy of the Site |{% if site.data.iletisim.whatsapp and site.data.iletisim.whatsapp != "" %}
 | WhatsApp (Meta Platforms) | Messaging, if you choose to write to me on WhatsApp | Phone number, name, messages |{% endif %}
 | Competent public authorities | Where required by law | The data requested |
@@ -77,6 +79,7 @@ Your personal data is not sold, rented or shared with anyone for advertising. It
 
 - **Contact messages and correspondence:** kept for at most **2 years** after your request is concluded, then deleted. If we work on a project together, they may be kept for the duration of that relationship and for the statutory limitation periods.
 - **Server logs:** kept for the short periods set in the hosting provider's own policy and deleted automatically.
+- **Visit statistics:** the code generated to count visitors is discarded after 24 hours. Statistics are kept as aggregated numbers that are not linked to a person.
 
 Data whose retention period has expired or whose purpose of processing no longer exists is deleted or anonymized.
 

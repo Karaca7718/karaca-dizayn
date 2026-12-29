@@ -5338,3 +5338,9 @@ html:not(.js) .vt__form { grid-template-columns: 1fr; width: auto; }
 
 /* Geniş ekranda tablo kutusunu doldurur (telefonda yana kayabilir kalır) */
 @media (min-width: 760px) { .hizmet table { display: table; width: 100%; } }
+
+/* Çerez Politikası: ziyaretçi sayacını kapatma düğmesi */
+.sayac-ayar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.legal__body .sayac-ayar .lg-btn { min-height: 44px; padding: 0 20px; font-size: .9375rem; }
+.legal__body .sayac-ayar .lg-btn[hidden] { display: none; }
+#sayac { scroll-margin-top: 110px; }

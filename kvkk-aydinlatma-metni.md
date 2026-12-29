@@ -6,7 +6,7 @@ title: KVKK Aydınlatma Metni
 kisa_ad: KVKK Aydınlatma Metni
 sira: 1
 permalink: /kvkk-aydinlatma-metni/
-guncelleme: 20 Aralık 2026
+guncelleme: 30 Aralık 2026
 aciklama: 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında, bu sitede kişisel verilerin nasıl işlendiğine dair aydınlatma metni.
 ---
 {%- assign g = site.data.genel -%}
@@ -33,26 +33,28 @@ Kişisel verileriniz, veri sorumlusu sıfatıyla **{{ tam_ad }}** tarafından i�
 | İletişim | Telefon numarası, WhatsApp profil adı ve mesajlarınız | WhatsApp üzerinden bana yazdığınızda |{% endif %}
 | Talep ve yazışma | Mesajınızın içeriği ve bana ilettiğiniz diğer bilgiler | İletişim formunu doldurduğunuzda ya da e-posta gönderdiğinizde |
 | İşlem güvenliği | IP adresi, tarayıcı ve cihaz bilgisi, ziyaret edilen sayfa, tarih ve saat | Siteyi ziyaret ettiğinizde barındırma hizmetinin sunucu kayıtlarında otomatik olarak |
+| Ziyaret istatistikleri | Açılan sayfa, tarih ve saat, gelinen site, yaklaşık konum (ülke, bölge, şehir), cihaz türü, işletim sistemi ve tarayıcı | Siteyi ziyaret ettiğinizde, kimliğinizle eşleştirilmeden ve çerez kullanılmadan |
 
 Mesajınızda zorunlu olmayan kişisel verilerinizi, özellikle sağlık, din, siyasi görüş gibi **özel nitelikli kişisel verilerinizi paylaşmamanızı** rica ederim.
 
-Site; üyelik, ödeme, reklam, ziyaretçi analizi (analytics) ya da takip amaçlı çerez kullanmaz. Ayrıntılar için [Çerez Politikası]({{ '/cerez-politikasi/' | relative_url }}) sayfasına bakabilirsiniz.
+Site; üyelik, ödeme, reklam ya da takip amaçlı çerez kullanmaz. Ziyaret istatistikleri çerezsiz toplanır; ayrıntılar ve kapatma düğmesi [Çerez Politikası]({{ '/cerez-politikasi/' | relative_url }}#sayac) sayfasındadır.
 
 ## 3. Kişisel verilerin işlenme amaçları
 
 - İletişim formu veya e-posta yoluyla ilettiğiniz mesajları almak, okumak ve yanıtlamak,
 - Web sitesi teklif taleplerinizi değerlendirmek, size teklif hazırlamak ve proje görüşmelerini yürütmek,
 - Sitenin güvenli ve kesintisiz çalışmasını sağlamak; hata, kötüye kullanım ve istenmeyen mesajları (spam) tespit etmek ve önlemek,
+- Sitenin ne kadar ziyaret edildiğini ve hangi sayfaların okunduğunu toplu istatistiklerle görüp siteyi iyileştirmek,
 - Hukuki yükümlülükleri yerine getirmek ve yetkili kurumların kanuna dayalı taleplerini karşılamak.
 
 ## 4. Hukuki sebepler ve toplama yöntemi
 
-Kişisel verileriniz; iletişim formu, e-posta{% if site.data.iletisim.whatsapp and site.data.iletisim.whatsapp != "" %} ve WhatsApp{% endif %} aracılığıyla **elektronik ortamda**, siteyi ziyaret ettiğinizde ise barındırma hizmetinin sunucu kayıtları yoluyla **otomatik yollarla** toplanır.
+Kişisel verileriniz; iletişim formu, e-posta{% if site.data.iletisim.whatsapp and site.data.iletisim.whatsapp != "" %} ve WhatsApp{% endif %} aracılığıyla **elektronik ortamda**, siteyi ziyaret ettiğinizde ise barındırma hizmetinin sunucu kayıtları ve ziyaretçi sayacı yoluyla **otomatik yollarla** toplanır.
 
 Verileriniz, KVKK'nın 5. maddesinde sayılan aşağıdaki hukuki sebeplere dayanılarak işlenir:
 
 - **Sözleşmenin kurulması veya ifası (m. 5/2-c):** Teklif talebinize ve projenize ilişkin görüşmeleri yürütmek için gerekli olan verileriniz,
-- **Meşru menfaat (m. 5/2-f):** Temel hak ve özgürlüklerinize zarar vermemek kaydıyla, mesajlarınızı yanıtlayabilmek ve sitenin güvenliğini sağlayabilmek için gerekli olan verileriniz,
+- **Meşru menfaat (m. 5/2-f):** Temel hak ve özgürlüklerinize zarar vermemek kaydıyla, mesajlarınızı yanıtlayabilmek, sitenin güvenliğini sağlayabilmek ve sitenin ne kadar ziyaret edildiğini ölçebilmek için gerekli olan verileriniz,
 - **Hukuki yükümlülük (m. 5/2-ç):** Kanunlardan doğan yükümlülükler gerektirdiğinde,
 - **Açık rıza (m. 9):** İletişim formu üzerinden gönderdiğiniz verilerin yurt dışına aktarılması için formdaki onay kutusuyla verdiğiniz açık rıza.
 
@@ -64,7 +66,7 @@ Kişisel verileriniz satılmaz, kiralanmaz ve reklam amacıyla kimseyle paylaş�
 |---|---|---|
 | Web3Forms (web3forms.com) | İletişim formundaki mesajın e-posta adresime iletilmesi | Ad, e-posta adresi, mesaj, IP adresi |
 | Google LLC (Gmail) | E-posta kutusu; mesajların alınması, saklanması ve yanıtlanması | Ad, e-posta adresi, mesaj ve yazışma içeriği |
-| Vercel Inc. | Sitenin barındırılması | Sunucu kayıtları (IP adresi, tarayıcı bilgisi, ziyaret edilen sayfa, tarih ve saat) |
+| Vercel Inc. | Sitenin barındırılması ve ziyaret istatistikleri | Sunucu kayıtları (IP adresi, tarayıcı bilgisi, ziyaret edilen sayfa, tarih ve saat) ile 2. bölümde sayılan ziyaret istatistikleri |
 | GitHub, Inc. | Sitenin dosyalarının saklanması ve sitenin GitHub Pages üzerindeki kopyasının yayınlanması | Sitenin GitHub Pages kopyasını ziyaret ettiğinizde sunucu kayıtları |{% if site.data.iletisim.whatsapp and site.data.iletisim.whatsapp != "" %}
 | WhatsApp (Meta Platforms) | WhatsApp üzerinden bana yazmayı seçtiğinizde mesajlaşma | Telefon numarası, adınız, mesajlarınız |{% endif %}
 | Yetkili kamu kurum ve kuruluşları | Kanunen zorunlu hâllerde | Talep edilen veriler |
@@ -75,6 +77,7 @@ Kişisel verileriniz satılmaz, kiralanmaz ve reklam amacıyla kimseyle paylaş�
 
 - **İletişim mesajları ve yazışmalar:** Talebiniz sonuçlandıktan sonra en fazla **2 yıl** saklanır, ardından silinir. Birlikte bir proje yapılırsa, bu ilişki boyunca ve kanuni zamanaşımı süreleri kadar saklanabilir.
 - **Sunucu kayıtları:** Barındırma hizmet sağlayıcısının kendi politikasında belirlenen kısa süreler boyunca tutulur ve otomatik olarak silinir.
+- **Ziyaret istatistikleri:** Ziyaretçileri saymak için üretilen kod 24 saat sonra silinir. İstatistikler kişiyle eşleşmeyen toplu sayılar olarak tutulur.
 
 Saklama süresi dolan veya işlenme sebebi ortadan kalkan veriler silinir ya da anonim hâle getirilir.
 

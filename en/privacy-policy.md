@@ -6,7 +6,7 @@ title: Privacy Policy
 kisa_ad: Privacy Policy
 sira: 3
 permalink: /en/privacy-policy/
-guncelleme: 20 December 2026
+guncelleme: 30 December 2026
 aciklama: Privacy policy on what information is collected on this website and how it is used and protected.
 ---
 {%- assign g = site.data.genel -%}
@@ -24,15 +24,18 @@ This privacy policy applies to the personal website at **{{ site.url | remove: "
 
 **Server logs.** When you visit the Site, the service that hosts it (Vercel) technically records your IP address, browser and device information, the page you open and the date and time for a short period. These logs are needed for the Site to work and stay secure. They are not used to identify visitors or build profiles.
 
+**Visit statistics.** Vercel Web Analytics is used to see how many people visit the Site. The page opened, date and time, referring site, approximate location (country, region, city), device type, operating system and browser are recorded as aggregated statistics, without being linked to your identity and without cookies. If you prefer, you can turn it off with the button on the [Cookie Policy]({{ '/en/cookie-policy/' | relative_url }}#sayac) page.
+
 **Theme preference.** When you choose the light or dark theme, this preference is stored only in your own browser. Details are in the [Cookie Policy]({{ '/en/cookie-policy/' | relative_url }}).
 
-**What is not collected.** The Site has no membership, payments, advertising, visitor analytics, fingerprinting or tracking cookies. Your location, contacts or other information on your device are not collected.
+**What is not collected.** The Site has no membership, payments, advertising or tracking cookies, and uses no tool that tracks you across websites. Your device's precise location (GPS), contacts or other information on your device are not collected.
 
 ## 2. How is the information used?
 
 - To read and reply to your messages,
 - To evaluate your quote requests and prepare a quote for you,
-- To keep the Site secure and running smoothly, and to prevent spam and misuse.
+- To keep the Site secure and running smoothly, and to prevent spam and misuse,
+- To see how much the Site is visited and which pages are useful, and to improve it.
 
 Your information is **not sold, rented or used for advertising**, and it is not used to send you newsletters or promotional emails without your permission.
 
@@ -42,7 +45,7 @@ The Site uses the infrastructure of the following services. Their servers are lo
 
 | Service | Purpose | Privacy policy |
 |---|---|---|
-| Vercel | Hosting the Site | [vercel.com/legal/privacy-policy](https://vercel.com/legal/privacy-policy) |
+| Vercel | Hosting the Site, visit statistics | [vercel.com/legal/privacy-policy](https://vercel.com/legal/privacy-policy) |
 | GitHub | Storing the Site's files, GitHub Pages copy | [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) |
 | Web3Forms | Forwarding messages from the contact form to my email | [web3forms.com](https://web3forms.com) |
 | Google (Gmail) | Receiving and replying to messages | [policies.google.com/privacy](https://policies.google.com/privacy) |{% if site.data.iletisim.whatsapp and site.data.iletisim.whatsapp != "" %}
@@ -55,6 +58,7 @@ Before you use the contact form, you are asked to give explicit consent, with th
 - The Site is served only over **HTTPS** (an encrypted connection).
 - Messages are kept only in my email account, which only I can access, and are deleted within at most **2 years** after your request is concluded.
 - Server logs are deleted automatically after a short time, according to the hosting provider's policy.
+- The code generated to count visitors is discarded after 24 hours; statistics are kept as aggregated numbers that are not linked to a person.
 - A hidden field on the form is used to filter out bots that send spam. This field does not collect any information about you.
 
 Although no transmission over the internet is one hundred percent secure, I take reasonable technical measures to protect your data.

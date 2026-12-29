@@ -6,7 +6,7 @@ title: Gizlilik Politikası
 kisa_ad: Gizlilik Politikası
 sira: 3
 permalink: /gizlilik-politikasi/
-guncelleme: 20 Aralık 2026
+guncelleme: 30 Aralık 2026
 aciklama: Bu sitede hangi bilgilerin toplandığı, nasıl kullanıldığı ve korunduğuna dair gizlilik politikası.
 ---
 {%- assign g = site.data.genel -%}
@@ -24,15 +24,18 @@ Bu gizlilik politikası, **{{ tam_ad }}** tarafından yayımlanan **{{ site.url 
 
 **Sunucu kayıtları.** Siteyi ziyaret ettiğinizde, sitenin barındırıldığı hizmet (Vercel) teknik olarak IP adresinizi, tarayıcı ve cihaz bilginizi, açtığınız sayfayı ve tarih-saati kısa süreliğine kaydeder. Bu kayıtlar sitenin çalışması ve güvenliği için gereklidir. Ziyaretçileri tanımak veya profil çıkarmak için kullanılmaz.
 
+**Ziyaret istatistikleri.** Siteye kaç kişinin girdiğini görmek için Vercel Web Analytics kullanılır. Açılan sayfa, tarih-saat, gelinen site, yaklaşık konum (ülke, bölge, şehir), cihaz türü, işletim sistemi ve tarayıcı bilgisi, kimliğinizle eşleştirilmeden ve çerez kullanılmadan toplu istatistik olarak kaydedilir. İstemezseniz [Çerez Politikası]({{ '/cerez-politikasi/' | relative_url }}#sayac) sayfasındaki düğmeyle kapatabilirsiniz.
+
 **Tema tercihi.** Açık veya koyu temayı seçtiğinizde bu tercih yalnızca kendi tarayıcınızda saklanır. Ayrıntılar [Çerez Politikası]({{ '/cerez-politikasi/' | relative_url }}) sayfasındadır.
 
-**Toplanmayanlar.** Sitede üyelik, ödeme, reklam, ziyaretçi analizi (analytics), parmak izi (fingerprinting) veya takip çerezi yoktur. Konumunuz, rehberiniz ya da cihazınızdaki başka bilgiler alınmaz.
+**Toplanmayanlar.** Sitede üyelik, ödeme, reklam veya takip çerezi yoktur; sizi siteler arasında takip eden bir araç kullanılmaz. Cihazınızın kesin konumu (GPS), rehberiniz ya da cihazınızdaki başka bilgiler alınmaz.
 
 ## 2. Bilgiler nasıl kullanılır?
 
 - Mesajlarınızı okumak ve yanıtlamak,
 - Teklif taleplerinizi değerlendirmek ve size teklif hazırlamak,
-- Sitenin güvenli ve sorunsuz çalışmasını sağlamak, spam ve kötüye kullanımı önlemek.
+- Sitenin güvenli ve sorunsuz çalışmasını sağlamak, spam ve kötüye kullanımı önlemek,
+- Sitenin ne kadar ziyaret edildiğini ve hangi sayfaların işe yaradığını görüp siteyi iyileştirmek.
 
 Bilgileriniz **satılmaz, kiralanmaz, reklam için kullanılmaz** ve izniniz olmadan bülten ya da tanıtım e-postası göndermek için kullanılmaz.
 
@@ -42,7 +45,7 @@ Site, aşağıdaki hizmetlerin altyapısını kullanır. Bu hizmetlerin sunucula
 
 | Hizmet | Kullanım amacı | Gizlilik politikası |
 |---|---|---|
-| Vercel | Sitenin barındırılması | [vercel.com/legal/privacy-policy](https://vercel.com/legal/privacy-policy) |
+| Vercel | Sitenin barındırılması, ziyaret istatistikleri | [vercel.com/legal/privacy-policy](https://vercel.com/legal/privacy-policy) |
 | GitHub | Site dosyalarının saklanması, GitHub Pages kopyası | [GitHub Gizlilik Bildirimi](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) |
 | Web3Forms | İletişim formundaki mesajların e-postama iletilmesi | [web3forms.com](https://web3forms.com) |
 | Google (Gmail) | Mesajların alınması ve yanıtlanması | [policies.google.com/privacy](https://policies.google.com/privacy) |{% if site.data.iletisim.whatsapp and site.data.iletisim.whatsapp != "" %}
@@ -55,6 +58,7 @@ Site, aşağıdaki hizmetlerin altyapısını kullanır. Bu hizmetlerin sunucula
 - Site yalnızca **HTTPS** (şifreli bağlantı) üzerinden yayınlanır.
 - Mesajlar yalnızca benim erişebildiğim e-posta hesabımda tutulur ve talebiniz sonuçlandıktan sonra en fazla **2 yıl** içinde silinir.
 - Sunucu kayıtları, barındırma hizmetinin politikasına göre kısa süre sonra kendiliğinden silinir.
+- Ziyaretçileri saymak için üretilen kod 24 saat sonra silinir; istatistikler kişiyle eşleşmeyen toplu sayılar olarak tutulur.
 - Formdaki gizli bir alan, spam gönderen botları ayıklamak için kullanılır. Bu alan sizinle ilgili hiçbir bilgi toplamaz.
 
 İnternet üzerinden yapılan hiçbir iletim yüzde yüz güvenli olmasa da verilerinizi korumak için makul teknik önlemleri alıyorum.
