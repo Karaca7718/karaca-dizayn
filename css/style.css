@@ -5123,34 +5123,37 @@ html:not(.js) .vt__form { grid-template-columns: 1fr; width: auto; }
 @media (min-width: 1024px), (min-width: 760px) and (max-height: 719px) {
   /* --pay: tarayıcı dışında kalan her şeyin yüksekliği (menü, başlık, form, hizmetler şeridi) */
   /* --vt-en: örnek sitenin genişliği; altındaki form da aynı genişliktedir ki kenarları hizalı dursun */
-  .vt { --pay: 468px; --vt-en: min(93cqw, max(300px, (100vh - var(--pay)) * 1.86)); --tas: clamp(0px, (100vw - 1240px) / 2 - 58px, 300px); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: center; column-gap: clamp(28px, 3.6vw, 52px); max-width: 1240px; }
-  /* yazılar sola yaslı: soldaki boşluk (--kenar) dar pencerede 20px, 1440'ta 32px, 1920'de ~120px. --sol: menü hizasından kayma.
-     Geniş ekranda sütun da biraz genişler ki vitrinle arası açılmasın; hizmetler şeridi aynı hizada başlar. */
+  /* Simetri: solda ve sağda aynı boşluk (1.5 pay), iki kutunun arasında 1 pay. Sağdaki kutuya telefonun taşan kısmı (--tel) da dahildir. */
+  .vt { --pay: 468px; --tel-pay: .577; --vt-yer: min(45.4vw, 892px); --vt-form: min(44vw, 460px); --vt-en: min(var(--vt-yer), max(300px, (100vh - var(--pay)) * 1.86)); --vt-sag: max(var(--vt-en), var(--vt-form)); --tel: max(0px, var(--vt-en) * var(--tel-pay) - var(--vt-sag) / 2);
+    display: grid; grid-template-columns: minmax(20px, 1.5fr) minmax(0, max-content) minmax(28px, 1fr) calc(var(--vt-sag) + var(--tel)) minmax(20px, 1.5fr); align-items: center; width: calc(100% + 2 * var(--gutter)); max-width: 2200px; margin-inline: calc(-1 * var(--gutter)); align-self: center; }
+  /* alttaki hizmetler şeridinin kenar boşluğu (--kenar): dar pencerede 20px, 1440'ta 32px, 1920'de ~120px. --sol: menü hizasından kayma. */
   .hero--full .spot { --kenar: max(20px, 32px + (100vw - 1440px) * .18); --sol: max(0px, max(var(--gutter), (100vw - 1240px) / 2) - var(--kenar)); }
-  .vt__sol { display: flex; flex-direction: column; align-items: flex-start; margin: 0 calc(var(--sol) * .35) 0 calc(-1 * var(--sol)); }
+  .vt__sol { grid-column: 2; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
   .hero--full .spot__band { --en: calc(min(1240px, 100vw - 2 * var(--gutter)) + 2 * var(--sol)); flex: none; width: var(--en); max-width: none; margin-inline: calc((100% - var(--en)) / 2); }
-  .vt__sag { display: flex; flex-direction: column; margin-right: calc(-1 * var(--tas)); container-type: inline-size; }
+  .vt__sag { grid-column: 4; display: flex; flex-direction: column; width: var(--vt-sag); container-type: inline-size; }
   .vt__bas::before { inset: -40px -10% -90px; }
-  .vt .spot__title--cumle, .vt .vt__lede { text-align: left; } .vt .spot__title--cumle { font-size: clamp(1.5rem, min(3.05vw, 6.4vh), 3.5rem); line-height: 1.08; }
-  .vt .vt__lede { margin-top: clamp(6px, 1.8vh, 18px); }
-  .vt__form { grid-template-columns: minmax(0, 1fr) auto; width: max(var(--vt-en), min(100%, 460px)); margin: 0 auto clamp(6px, 1.2vh, 14px); } .vt__form .vt__teklif { grid-column: 1 / -1; height: 52px; min-height: 52px; } .vt__tur { padding: 0 clamp(8px, .9vw, 14px); }
+  /* sol kutunun genişliğini başlığın bej satırı (ya da kartlar) belirler; diğer yazılar o genişlikte satıra bölünür */
+  .vt .spot__line:first-child { width: 0; min-width: 100%; }
+  .vt .spot__title--cumle, .vt .vt__lede { text-align: left; } .vt .spot__title--cumle { min-width: 10em; font-size: clamp(1.5rem, min(3.05vw, 6.4vh), 3.5rem); line-height: 1.08; }
+  .vt .vt__lede { width: 0; min-width: 100%; margin-top: clamp(6px, 1.8vh, 18px); }
+  .vt__form { grid-template-columns: minmax(0, 1fr) auto; width: 100%; margin: 0 auto clamp(6px, 1.2vh, 14px); } .vt__form .vt__teklif { grid-column: 1 / -1; height: 52px; min-height: 52px; } .vt__tur { padding: 0 clamp(8px, .9vw, 14px); }
   .vt .spot__kanit { justify-content: flex-start; flex-wrap: nowrap; margin: clamp(10px, 2.6vh, 24px) 0 0; }
   .vt__baslik, .vt__sahne { width: 100%; }
   .vt__baslik { margin-bottom: clamp(8px, 1.8vh, 18px); font-size: clamp(1.25rem, 3.6vh, 2rem); }
   .vt__sahne { flex: none; min-height: 0; container-type: normal; margin: 0 0 calc(3.2cqw + 10px); }
   .vt__kutu { width: var(--vt-en); }
 }
-@supports (height: 100svh) { @media (min-width: 1024px), (min-width: 760px) and (max-height: 719px) { .vt { --vt-en: min(93cqw, max(300px, (100svh - var(--pay)) * 1.86)); } } }
+@supports (height: 100svh) { @media (min-width: 1024px), (min-width: 760px) and (max-height: 719px) { .vt { --vt-en: min(var(--vt-yer), max(300px, (100svh - var(--pay)) * 1.86)); } } }
 /* alçak ekran: aralıklar kısalır, tarayıcıya yer kalır */
 @media (min-width: 1240px) and (max-height: 819px) {
-  .vt { --pay: 413px; }
-  .vt__form { width: max(var(--vt-en), min(100%, 578px)); }
+  .vt { --pay: 413px; --vt-form: min(44vw, 578px); }
 }
 @media (min-width: 1240px) and (max-height: 699px) { .vt { --pay: 398px; } }
 /* dar ya da alçak ekran: altı tür adın yanına sığmaz; ad ve düğme yan yana, türler kendi satırında */
 @media (min-width: 640px) and (max-width: 1339px), (min-width: 1240px) and (max-height: 819px) {
   .vt__form { grid-template-columns: minmax(0, 1fr) auto; gap: 6px; } .vt__turler { order: 3; grid-column: 1 / -1; } .vt__tur { flex: 1 1 auto; padding: 0 4px; } .vt__form .vt__teklif { grid-column: auto; height: 54px; min-height: 54px; padding-inline: 22px; }
 }
+@media (max-width: 1179px) { .vt { --tel-pay: .517; } } /* burada telefon daha az taşar */
 /* dar sol sütun: kartlar kısalır */
 @media (min-width: 1024px) and (max-width: 1239px), (min-width: 760px) and (max-width: 1023px) and (max-height: 719px) {
   .vt .kanit { gap: 8px; padding: 6px 12px 6px 6px; } .vt .kanit__yazi small { display: none; } .vt .kanit__yazi b { white-space: nowrap; } .vt .kanit__halka { width: 38px; height: 38px; }
