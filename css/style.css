@@ -5357,3 +5357,20 @@ html:not(.js) .vt__form { display: none; }
 @media (max-width: 639px) { .js .ana-sayfa main > .section { contain-intrinsic-block-size: auto 1600px; } }
 /* Küçük telefondaki süsler kıpırdamaz: gözle seçilmiyordu ama ekran kartını sürekli çalıştırıyordu */
 .vt__telefon :is(.vs__corek img, .vs__fistik) { animation: none; }
+
+/* ==========================================================
+   Hizmetler şeridi: ekranın bir ucundan öbür ucuna uzanan ayrı bir bant
+   Yazılar kenarda solmaz, ekrandan çıkar. Zemini doludur: arkadaki çizgiler bandın içinden geçmez.
+   ========================================================== */
+.hero--full .spot__band {
+  flex: none; width: 100vw; max-width: none; margin-inline: calc(50% - 50vw);
+  padding-block: clamp(12px, 2vh, 18px);
+  border-block: 1px solid rgba(255, 255, 255, .16);
+  background: #060607;
+}
+.spot__band .marquee { -webkit-mask-image: none; mask-image: none; }
+/* çok geniş ekranda yazıların arası açılır: bant hiçbir an boş kalmaz */
+@media (min-width: 3000px) { .spot__band .marquee__track li { padding-right: 130px; } }
+@media (prefers-reduced-motion: reduce) { .hero--full .spot__band { padding-inline: var(--gutter); } }
+/* telefonda alttaki başlık bandın çizgisine yapışmasın */
+@media (max-width: 639px) { .section[aria-labelledby="hizmetler-baslik"] { padding-top: calc(var(--ara) + 14px); scroll-margin-top: calc(var(--header-h) + 6px - var(--ara)); } }
