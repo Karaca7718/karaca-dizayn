@@ -10,7 +10,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="darkreader-lock">
   <meta name="surum" content="{{ site.time | date: '%s' }}">
-  {%- capture bb_baslik %}{% if include.seo_baslik %}{{ include.seo_baslik }}{% else %}{{ include.baslik }}{% endif %} · {{ site_adi }}{% endcapture %}
+  {%- capture bb_baslik %}{{ site_adi }} - {% if include.seo_baslik %}{{ include.seo_baslik }}{% else %}{{ include.baslik }}{% endif %}{% endcapture %}
   {% include seo-meta.html baslik=bb_baslik aciklama=include.aciklama tur=include.tur %}
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=7" sizes="48x48">

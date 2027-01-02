@@ -13,7 +13,7 @@
   <meta name="darkreader-lock">
   <!-- Sürüm: site her yayınlandığında değişir; açık sekmeler yeni sürümü kendiliğinden yükler -->
   <meta name="surum" content="{{ site.time | date: '%s' }}">
-  {%- capture y_baslik %}{{ page.title }} · {{ site_adi }}{% endcapture %}
+  {%- capture y_baslik %}{{ site_adi }} - {{ page.title }}{% endcapture %}
   {%- assign y_aciklama = page.aciklama | default: page.title %}
   {% include seo-meta.html baslik=y_baslik aciklama=y_aciklama locale=t.locale %}
   {%- if page.ceviri %}

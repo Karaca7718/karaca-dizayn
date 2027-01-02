@@ -14,10 +14,10 @@ permalink: /404.html
   <!-- Sürüm: site her yayınlandığında değişir; açık sekmeler yeni sürümü kendiliğinden yükler -->
   <meta name="surum" content="{{ site.time | date: '%s' }}">
   <meta name="robots" content="noindex">
-  <title>Sayfa bulunamadı · {{ g.site_adi | default: tam_ad | escape }}</title>
+  <title>{{ g.site_adi | default: tam_ad | escape }} - Sayfa bulunamadı</title>
   <script>
     // /en/ altındaki bulunamayan adreslerde sayfa İngilizce gösterilir
-    if (location.pathname.indexOf("/en/") === 0) { document.documentElement.lang = "en"; document.title = "Page not found · {{ g.site_adi | default: tam_ad | escape }}"; }
+    if (location.pathname.indexOf("/en/") === 0) { document.documentElement.lang = "en"; document.title = "{{ g.site_adi | default: tam_ad | escape }} - Page not found"; }
   </script>
   <meta name="theme-color" content="#000000">
 

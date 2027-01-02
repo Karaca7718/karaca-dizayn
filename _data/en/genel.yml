@@ -1,7 +1,7 @@
 # İngilizce sürüm (/en/). Yönetim panelinde "English" bölümünden düzenlenir.
 # Ad, soyad, logo yazısı ve site adı Türkçe dosyadan (genel.yml) alınır.
 unvan: Web Developer
-seo_baslik: "Web Design for Businesses in Türkiye · Karaca Design"
+seo_baslik: "Karaca Design - Web Design for Businesses in Türkiye"
 seo_aciklama: "Custom websites for restaurants, cafés, barbers and small businesses in Türkiye. Clear package prices, fast and mobile-friendly pages. Get a free quote."
 durum_goster: false
 durum: "Web design · Available for new projects"
