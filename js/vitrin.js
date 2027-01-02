@@ -64,7 +64,7 @@
       c.fillStyle = gr; c.fillRect(0, taban - p * .045, W, H);
       // her sütunun en alt noktasından tel iner
       this.teller = []; const son = H * (dik ? .97 : .98), ust = Math.max(0, Math.round((taban - p * .42) * d));
-      for (let x = 0; x < W; x += adim * .4) {
+      for (let x = 0; x < W; x += adim * .62) { // daha sık tel göze fark ettirmiyor, her karede çizimi ağırlaştırıyordu
         const px = Math.min(h.width - 1, Math.round(x * d)); let yy = -1;
         for (let q = Math.min(h.height - 1, Math.round((taban + p * .02) * d)); q > ust; q--) if (veri[(q * h.width + px) * 4 + 3] > 120) { yy = q / d; break; }
         if (yy < 0) continue;
@@ -153,6 +153,8 @@
   let yaziliyor = false;
   const isim = () => ad || TUR[tur].ornek;
   function adYaz(e, site) {
+    // ilk açılış: çizim zaten sayfada hazır, ölçüp beklemeye gerek yok
+    if (!ad && !e.yazildi && site.dataset.vs === 'kafe') { e.yazildi = true; return; } e.yazildi = true;
     const el = $('[data-vs-ad]', site), W = e.el.clientWidth, H = e.el.clientHeight; if (!W) return;
     const tip = site.dataset.vs, dik = H > W, ufak = !dik && W <= 480, m = isim(); // ufak: telefondaki yatık pencere
     $('[data-vs-logo]', site).textContent = m;
@@ -192,7 +194,7 @@
       if (i === KUAFOR && eski !== i && !azHareket.matches) e.sac.uz = .15;
       if (i === BERBER && eski !== i) { e.kopuk.yer = 0; e.kopuk.hedef = .47; }
     });
-    clearTimeout(eskiZaman); eskiZaman = setTimeout(() => $$('.is-eski').forEach((s) => s.classList.remove('is-eski')), 950);
+    clearTimeout(eskiZaman); eskiZaman = setTimeout(() => $$('.is-eski').forEach((s) => s.classList.remove('is-eski')), 680);
     const g = $('[data-vt-gezin]'); g.setAttribute('href', TUR[i].link); g.setAttribute('aria-label', TUR[i].gezin); // önizlemeye tıklayınca o türün örnek sitesi açılır
     yaz(); if (!sessiz) duyur(); calistir();
   }
@@ -276,9 +278,10 @@
   if (document.fonts) document.fonts.addEventListener('loadingdone', () => { yaz(); calistir(); });
   const yaziTipleri = () => { if (document.fonts) ['400 20px "Vitrin Kafe"', '400 20px "Vitrin Restoran"', '400 20px "Vitrin Berber"', '600 20px "Vitrin Portfoy"', '400 20px "Vitrin Otel"', '800 20px "Vitrin Kuafor"'].forEach((f) => document.fonts.load(f, 'aış').catch(() => {})); };
   const sonra = () => setTimeout(() => {
-    resimler(kok); // öbür türlerin görselleri ve yazı tipleri sayfa açıldıktan sonra
-    yaziTipleri();
-    sonraki();
+    // öbür türlerin görselleri ve yazı tipleri sayfa açıldıktan sonra, boş anlarda tek tek
+    const isler = [...TUR.keys()].map((i) => () => ekranlar.forEach((e) => resimler(e.siteler[i]))).concat(yaziTipleri);
+    const sira = () => { const is = isler.shift(); if (!is) return; is(); bosta(sira); };
+    bosta(sira); sonraki();
   }, 1200);
   if (document.readyState === 'complete') sonra(); else addEventListener('load', sonra);
 })();

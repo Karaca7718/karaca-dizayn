@@ -60,28 +60,57 @@ const YAZI = {
 document.addEventListener('DOMContentLoaded', () => {
   setupMenu();
   setupSabitEkran();
-  setupCopyEmail();
-  setupContactForm();
   setupDeste();
   setupReveal();
   setupMenuIsigi();
   setupScrollSpy();
   setupHeaderShadow();
-  setupHeroGlow();
   setupToTop();
   setupBasaDon();
-  setupAutoUpdate();
   setupLangSwitch();
-  setupSelects();
-  setupPlanCta();
-  setupTest();
-  setupHesap();
-  setupHiz();
-  setupTelefon();
-  setupKontrol(); setupEkranDisiDurdur(); setupSerit();
+  setupEkranDisiDurdur();
   setupAltCubuk();
-
+  // Kalanlar açılışı bekletmez: tarayıcı boş kaldıkça sırayla kurulur
+  sonraKur([setupSerit, setupCopyEmail, setupContactForm, setupHeroGlow, setupAutoUpdate, setupSelects, setupPlanCta,
+    setupTest, setupHesap, setupHiz, setupTelefon, setupKontrol, ...setupUzak()]);
 });
+
+// ---------- Açılışı hafifletme ----------
+// İşler boş anlarda birer birer yapılır. Ziyaretçi bir yere dokunur ya da yazarsa beklemeden hepsi tamamlanır.
+const bosAnda = (is) => (window.requestIdleCallback ? requestIdleCallback(is, { timeout: 500 }) : setTimeout(is, 30));
+function sonraKur(isler) {
+  const olaylar = ['pointerdown', 'keydown', 'focusin'];
+  const yap = () => { const is = isler.shift(); try { is(); } catch (e) { setTimeout(() => { throw e; }); } };
+  const bitir = () => { while (isler.length) yap(); birak(); };
+  const birak = () => olaylar.forEach((o) => document.removeEventListener(o, bitir, true));
+  const sira = () => { if (!isler.length) { birak(); return; } yap(); bosAnda(sira); };
+  olaylar.forEach((o) => document.addEventListener(o, bitir, true));
+  bosAnda(sira);
+}
+
+// ---------- Uzaktaki bölümler ----------
+// Önce her bölüm bir kez açılıp boyu öğrenilir; sonra ekrandan bir ekran boyundan uzakta kalanlar çizilmez (css: HIZ).
+function setupUzak() {
+  const kok = document.documentElement;
+  const bolumler = document.body.classList.contains('ana-sayfa') ? [...document.querySelectorAll('main > .section, body > .site-footer')] : [];
+  if (!bolumler.length) return [];
+  const izle = () => {
+    kok.classList.add('is-hazir');
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((g) => g.forEach((e) => e.target.classList.toggle('is-uzak', !e.isIntersecting)), { rootMargin: '100% 0px' });
+    const basla = () => requestAnimationFrame(() => requestAnimationFrame(() => bolumler.forEach((b) => io.observe(b))));
+    basla();
+    // Pencerenin eni değişince boylar da değişir: hepsi açılır, yeni boyları öğrenilir
+    let en = window.innerWidth, zaman = 0;
+    window.addEventListener('resize', () => {
+      if (window.innerWidth === en) return;
+      en = window.innerWidth; io.disconnect();
+      bolumler.forEach((b) => b.classList.remove('is-uzak'));
+      clearTimeout(zaman); zaman = setTimeout(basla, 400);
+    }, { passive: true });
+  };
+  return [...bolumler.map((b) => () => b.classList.add('is-acik')), izle];
+}
 
 // ---------- Telefonda açılan menü ----------
 // ☰ düğmesi bağlantı panelini açar/kapatır; bağlantıya basınca, Esc'ye basınca
@@ -550,7 +579,15 @@ function setupMenuIsigi() {
 function setupHeaderShadow() {
   const header = document.querySelector('.site-header');
   if (!header) return;
-  const update = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+  const cizgi = document.querySelector('.site-fon__cizgi');
+  let kaydi = null;
+  const update = () => {
+    const k = window.scrollY > 8;
+    if (k === kaydi) return;
+    kaydi = k;
+    header.classList.toggle('is-scrolled', k);
+    if (cizgi) cizgi.classList.toggle('is-sonuk', k);
+  };
   window.addEventListener('scroll', update, { passive: true });
   update();
 }
@@ -990,7 +1027,7 @@ function setupTest() {
 
   const goster = (el, odak) => {
     [...adimlar, sonuc].forEach((x) => { x.hidden = x !== el; x.classList.remove('is-giris'); });
-    if (!azHareket()) { void el.offsetWidth; el.classList.add('is-giris'); }
+    if (odak && !azHareket()) { void el.offsetWidth; el.classList.add('is-giris'); }
     if (odak) odak.focus({ preventScroll: true });
   };
   const adimaGit = (n, odakla) => {
@@ -1160,7 +1197,8 @@ function setupHesap() {
   const azHareket = matchMedia('(prefers-reduced-motion: reduce)');
 
   const sayi = (v) => { const n = parseInt(String(v || '').replace(/\D/g, ''), 10); return Number.isFinite(n) ? n : null; };
-  const tl = (n) => `${n.toLocaleString(DIL === 'en' ? 'en-US' : 'tr-TR')} TL`;
+  const bicim = new Intl.NumberFormat(DIL === 'en' ? 'en-US' : 'tr-TR');
+  const tl = (n) => `${bicim.format(n)} TL`;
 
   ekler.forEach((e) => {
     const n = sayi(e.dataset.fiyat);
@@ -1178,7 +1216,7 @@ function setupHesap() {
     const bas = gosterilen;
     const t0 = performance.now();
     const adim = (t) => {
-      const k = Math.min(1, (t - t0) / 450);
+      const k = Math.min(1, (t - t0) / 300);
       const e = 1 - Math.pow(1 - k, 3);
       gosterilen = Math.round(bas + (hedef - bas) * e);
       toplamEl.textContent = tl(gosterilen);
@@ -1256,7 +1294,7 @@ function setupHiz() {
     kart.classList.add('is-dolu');
     const t0 = performance.now();
     const adim = (t) => {
-      const k = Math.min(1, (t - t0) / 1200);
+      const k = Math.min(1, (t - t0) / 780);
       const e = 1 - Math.pow(1 - k, 3);
       sayilar.forEach((b) => { b.textContent = String(Math.round(Number(b.dataset.hizSayi) * e)); });
       if (k < 1) requestAnimationFrame(adim);
@@ -1505,7 +1543,7 @@ function setupKontrol() {
     }));
     const bas = performance.now();
     const adim = (an) => {
-      const t = Math.min(1, (an - bas) / 1100);
+      const t = Math.min(1, (an - bas) / 720);
       sayi.textContent = Math.round(genel * (1 - Math.pow(1 - t, 3)));
       if (t < 1) requestAnimationFrame(adim);
     };

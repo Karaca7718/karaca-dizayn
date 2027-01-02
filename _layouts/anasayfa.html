@@ -65,6 +65,8 @@
   <script>
     // Animasyonlar için: JS çalışıyor. Giriş bölümü beklemeden, ilk boyamada açılır.
     document.documentElement.classList.add('js', 'is-ready');
+    // Bölüme doğrudan gelindiyse ya da sayfa yenilendiyse (eski yerine dönecek) bütün bölümler baştan hazırlanır
+    try { if (location.hash || performance.getEntriesByType('navigation')[0].type !== 'navigate') document.documentElement.classList.add('is-hazir'); } catch (e) { document.documentElement.classList.add('is-hazir'); }
     // Dil değiştirildiyse açık bölüme yumuşak kaydırmadan, anında git
     try {
       if (sessionStorage.getItem('dil-gecis')) {
@@ -79,7 +81,7 @@
   <script src="{{ '/js/sayac.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   <script src="{{ '/js/vitrin.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </head>
-<body>
+<body class="ana-sayfa">
   {% include site-fon.html %}
   <a class="skip-link" href="#icerik">{{ t.icerige_atla }}</a>
 
