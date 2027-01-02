@@ -64,6 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupContactForm();
   setupDeste();
   setupReveal();
+  setupMenuIsigi();
   setupScrollSpy();
   setupHeaderShadow();
   setupHeroGlow();
@@ -450,6 +451,7 @@ function setupScrollSpy() {
     });
     const last = i === links.length - 1;
     ctas.forEach((c) => c.classList.toggle('is-active', last));
+    menuIsigi();
   };
 
   const above = new Set();
@@ -492,6 +494,58 @@ function setupScrollSpy() {
   window.addEventListener('scrollend', () => { if (locked) unlock(); });
 
   pick();
+}
+
+// ---------- Menü: bağlantılar arasında gezen ışık (bilgisayar) ----------
+// Altta tek bir bej çizgi ve üstüne vuran hafif ışık vardır. Fare ya da klavye hangi bağlantıdaysa oraya akar,
+// çekilince açık bölüme döner. Giderken ön ucu hızlı, arka ucu yavaş ilerler; çizgi uzayıp toplanır.
+let menuIsigi = () => {};
+function setupMenuIsigi() {
+  const menu = document.querySelector('.site-header .mnav');
+  if (!menu) return;
+  const iz = document.createElement('span');
+  iz.className = 'mnav__iz';
+  iz.setAttribute('aria-hidden', 'true');
+  iz.innerHTML = '<i></i><b></b>';
+  menu.append(iz);
+  menu.classList.add('has-iz');
+  const masaustu = window.matchMedia('(min-width: 1024px)');
+  let ustunde = null, sol = 0, gorunur = false;
+
+  const yaz = (x, en) => {
+    iz.style.setProperty('--iz-sol', `${x}px`);
+    iz.style.setProperty('--iz-sag', `${x + en}px`);
+    iz.style.setProperty('--iz-orta', `${x + en / 2}px`);
+  };
+  const git = (aninda) => {
+    if (!masaustu.matches) return;
+    const a = ustunde || menu.querySelector('.mnav__link.is-active');
+    const en = a ? a.offsetWidth : 0;
+    if (!en) { // üstte ya da "Teklif al"dayken gösterilecek bağlantı yok: çizgi olduğu yerde ortasına toplanır
+      if (gorunur) { const orta = parseFloat(iz.style.getPropertyValue('--iz-orta')) || 0; yaz(orta, 0); }
+      gorunur = false; iz.classList.remove('is-acik');
+      return;
+    }
+    const pay = parseFloat(getComputedStyle(a).paddingLeft) || 0, x = a.offsetLeft + pay, w = en - 2 * pay;
+    if (!gorunur || aninda) { // ilk belirişte uzaktan kaymaz, bağlantının ortasından açılır
+      iz.classList.add('is-aninda');
+      yaz(aninda ? x : x + w / 2, aninda ? w : 0);
+      iz.getBoundingClientRect();
+      iz.classList.remove('is-aninda');
+    }
+    iz.classList.toggle('is-sola', gorunur && x < sol);
+    iz.classList.toggle('is-gecici', !a.classList.contains('is-active'));
+    yaz(x, w);
+    sol = x; gorunur = true; iz.classList.add('is-acik');
+  };
+  const sec = (a) => { if (a !== ustunde) { ustunde = a; git(); } };
+  menu.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') { const a = e.target.closest('.mnav__link'); if (a) sec(a); } });
+  menu.addEventListener('pointerleave', () => sec(null));
+  menu.addEventListener('focusin', (e) => { if (e.target.matches('.mnav__link:focus-visible')) sec(e.target); });
+  menu.addEventListener('focusout', () => sec(null));
+  if ('ResizeObserver' in window) new ResizeObserver(() => git(gorunur)).observe(menu);
+  menuIsigi = () => git();
+  git();
 }
 
 // ---------- Kaydırınca üst menüye gölge ----------

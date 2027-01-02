@@ -4752,7 +4752,28 @@ a.kanit:hover { box-shadow: inset 0 0 0 1px var(--k-cizgi-2), 0 22px 44px -22px 
   }
   .site-header .mnav__link:hover::after { background: rgba(255, 255, 255, .35); transform: scaleX(1); }
   .site-header .mnav__link.is-active::after { background: var(--bej); transform: scaleX(1); }
+  /* Gezen ışık (js/main.js: setupMenuIsigi): altta tek çizgi (b), üstüne vuran ışık (i). Giden uç hızlı, arkadaki yavaş. */
+  .site-header .mnav { position: relative; }
+  .site-header .mnav.has-iz .mnav__link::after { display: none; }
+  .site-header .mnav.has-iz .mnav__link { z-index: 1; }
+  .mnav__iz { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .25s ease; }
+  .mnav__iz.is-acik { opacity: 1; }
+  .mnav__iz b {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--bej);
+    --sol: var(--iz-sol, 0px); --sag: var(--iz-sag, 0px); clip-path: polygon(var(--sol) 0, var(--sag) 0, var(--sag) 100%, var(--sol) 100%);
+    transition: --sol .5s cubic-bezier(.3, .7, .1, 1), --sag .26s cubic-bezier(.2, .7, .2, 1), background-color .25s ease;
+  }
+  .mnav__iz.is-sola b { transition: --sol .26s cubic-bezier(.2, .7, .2, 1), --sag .5s cubic-bezier(.3, .7, .1, 1), background-color .25s ease; }
+  .mnav__iz i {
+    position: absolute; left: -80px; bottom: 0; width: 160px; height: 100%;
+    background: radial-gradient(50% 78% at 50% 100%, rgba(214, 198, 165, .3), rgba(214, 198, 165, .09) 55%, transparent);
+    transform: translateX(var(--iz-orta, 0px)); transition: transform .42s cubic-bezier(.2, .7, .2, 1), opacity .25s ease;
+  }
+  .mnav__iz.is-gecici b { background: #e9e2d3; } .mnav__iz.is-gecici i { opacity: .7; }
+  .mnav__iz.is-aninda :is(b, i) { transition: none; }
 }
+@property --sol { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --sag { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @media (min-width: 1024px) and (max-width: 1199px) {
   .site-header .nav__brand { padding-right: 14px; }
   .site-header .mnav__link { padding: 0 10px; font-size: .8438rem; }
@@ -4789,12 +4810,20 @@ a.kanit:hover { box-shadow: inset 0 0 0 1px var(--k-cizgi-2), 0 22px 44px -22px 
     background: linear-gradient(180deg, #f3ead6 0%, #d6c6a5 58%, #c2ae86 100%); color: #1a1408; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7);
   }
   .site-header .mnav__link--cta::after { display: none; }
+  .mnav__iz { display: none; }
+  /* açılış: panel çubuğun altından iner, bağlantılar sırayla soldan gelir; kapanış kısa ve hep birlikte */
+  .site-header .mnav { transform: none; clip-path: inset(0 0 100% 0); transition: clip-path .22s ease-in, opacity .22s ease, visibility 0s .22s; }
+  .site-header.is-open .mnav { clip-path: inset(0 0 -70px 0); transition: clip-path .4s cubic-bezier(.2, .8, .2, 1), opacity .12s ease, visibility 0s; }
+  .site-header .mnav__link { opacity: 0; transform: translateX(-18px); transition: color .2s ease, opacity .15s ease, transform .15s ease; }
+  .site-header.is-open .mnav__link { opacity: 1; transform: none; transition: color .2s ease, opacity .3s ease var(--sira, 0s), transform .42s cubic-bezier(.2, .8, .2, 1) var(--sira, 0s); }
+  .mnav__link:nth-child(1) { --sira: .04s; } .mnav__link:nth-child(2) { --sira: .07s; } .mnav__link:nth-child(3) { --sira: .1s; } .mnav__link:nth-child(4) { --sira: .13s; } .mnav__link:nth-child(5) { --sira: .16s; }
+  .mnav__link:nth-child(6) { --sira: .19s; } .mnav__link:nth-child(7) { --sira: .22s; } .mnav__link:nth-child(8) { --sira: .25s; } .mnav__link:nth-child(9) { --sira: .28s; } .mnav__link:nth-child(10) { --sira: .31s; }
 }
 @media (max-width: 380px) {
   .site-header .nav__brand span { font-size: .9063rem; }
   .site-header .lang__btn, .site-header .lang__btn:hover { padding: 0 8px; }
 }
-@media (prefers-reduced-motion: reduce) { .site-header .mnav__link::after { transition: none; } .site-header .topbar__cta:hover, .site-header .blog__ust-cta:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .site-header .mnav__link::after, .mnav__iz :is(b, i) { transition: none; } .site-header .mnav, .site-header.is-open .mnav, .site-header .mnav__link, .site-header.is-open .mnav__link { transform: none; transition: none; } .site-header .topbar__cta:hover, .site-header .blog__ust-cta:hover { transform: none; } }
 
 /* 2) Giriş görseli: 3B duruş ve gölgeler dosyanın sonunda */
 
