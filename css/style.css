@@ -4858,7 +4858,7 @@ body::before { content: none; }
 
 /* Girişteki her şey tek ekrana sığar. Bilgisayarda solda yazılar (.vt__sol), sağda başlık, vitrin ve altında form (.vt__sag);
    tarayıcı ekranın yüksekliğine göre büyür ya da küçülür (.vt__kutu). Telefonda ve dik tablette hepsi alt alta. */
-.hero--full .spot { min-height: 100vh; padding-top: calc(clamp(12px, 2.6vh, 34px) + var(--header-h)); padding-bottom: clamp(8px, 1.6vh, 18px); }
+.hero--full .spot { min-height: 100vh; padding-top: calc(clamp(12px, 2.6vh, 34px) + var(--header-h)); padding-bottom: 0; /* şerit ekranın tam altında biter */ }
 @supports (min-height: 100svh) { .hero--full .spot { min-height: 100svh; } }
 .vt { --yumusak: cubic-bezier(.2, .8, .2, 1); display: flex; flex-direction: column; align-items: center; flex: 1; width: 100%; max-width: 1400px; margin-inline: auto; }
 .vt__sol, .vt__sag { display: contents; }
