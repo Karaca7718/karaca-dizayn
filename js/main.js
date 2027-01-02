@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupAltCubuk();
   // Kalanlar açılışı bekletmez: tarayıcı boş kaldıkça sırayla kurulur
   sonraKur([setupSerit, setupCopyEmail, setupContactForm, setupHeroGlow, setupAutoUpdate, setupSelects, setupPlanCta,
-    setupTest, setupHesap, setupHiz, setupTelefon, setupKontrol], setupUzak());
+    setupTest, setupHesap, setupTelefon, setupKontrol], setupUzak());
 });
 
 // ---------- Açılışı hafifletme ----------
@@ -1292,30 +1292,6 @@ function setupHesap() {
     mesaj.dispatchEvent(new Event('input', { bubbles: true }));
     setTimeout(() => { mesaj.setSelectionRange(mesaj.value.length, mesaj.value.length); }, 720);
   });
-}
-
-// ============ "Bu site ne kadar hızlı?" ============
-// Halkalar ve sayılar kart görününce dolar. Hareket azaltma açıksa doğrudan son hâli görünür.
-function setupHiz() {
-  const kart = document.querySelector('[data-hiz]');
-  if (!kart || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  const sayilar = [...kart.querySelectorAll('[data-hiz-sayi]')];
-  kart.classList.add('hiz--hazir');
-  sayilar.forEach((b) => { b.textContent = '0'; });
-  const io = new IntersectionObserver((girdiler) => {
-    if (!girdiler.some((g) => g.isIntersecting)) return;
-    io.disconnect();
-    kart.classList.add('is-dolu');
-    const t0 = performance.now();
-    const adim = (t) => {
-      const k = Math.min(1, (t - t0) / 780);
-      const e = 1 - Math.pow(1 - k, 3);
-      sayilar.forEach((b) => { b.textContent = String(Math.round(Number(b.dataset.hizSayi) * e)); });
-      if (k < 1) requestAnimationFrame(adim);
-    };
-    requestAnimationFrame(adim);
-  }, { threshold: 0.4 });
-  io.observe(kart);
 }
 
 // ============ Telefonda önizleme ============

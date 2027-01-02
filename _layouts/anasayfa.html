@@ -562,41 +562,6 @@
         </article>
         {%- endfor %}
       </div>
-      <!-- Hız kartı ve ücretsiz kontrol: geniş ekranda yan yana (bölümün üç parçası tek ekrana sığsın) -->
-      <div class="neden__ikili">
-      <!-- "Bu site ne kadar hızlı?" kartı: puanlar _data/hiz.yml'den (Google Lighthouse, telefon) gelir -->
-      {%- assign hzp = site.data.hiz -%}
-      {%- if hzp.goster %}
-      {%- capture hz_url %}{{ site.url }}{{ t.ana_url }}{% endcapture %}
-      <div class="hiz" data-hiz data-reveal>
-        <div class="hiz__metin">
-          <span class="test__ikon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span>
-          <h3 class="hiz__baslik">{{ t.hiz_baslik }}</h3>
-          <p class="hiz__alt">{{ t.hiz_alt }}</p>
-          <p class="hiz__olcum">{{ t.hiz_olcum }}: {% if lang == "en" %}{{ hzp.tarih_en | default: hzp.tarih }}{% else %}{{ hzp.tarih }}{% endif %} · <a href="https://pagespeed.web.dev/analysis?url={{ hz_url | url_encode }}&amp;form_factor=mobile" target="_blank" rel="noopener" title="{{ t.hiz_kendin_not }}">{{ t.hiz_kendin }}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></p>
-        </div>
-        <ul class="hiz__puanlar">
-          {%- assign hz_anahtarlar = "performans,erisilebilirlik,en_iyi_uygulamalar,seo" | split: "," %}
-          {%- for k in hz_anahtarlar %}
-          {%- assign p = hzp[k] | default: 0 -%}
-          {%- case k -%}
-            {%- when "performans" -%}{%- assign hz_ad = t.hiz_performans -%}
-            {%- when "erisilebilirlik" -%}{%- assign hz_ad = t.hiz_erisilebilirlik -%}
-            {%- when "en_iyi_uygulamalar" -%}{%- assign hz_ad = t.hiz_en_iyi -%}
-            {%- else -%}{%- assign hz_ad = t.hiz_seo -%}
-          {%- endcase %}
-          <li class="hiz__puan{% if p >= 90 %} is-iyi{% elsif p >= 50 %} is-orta{% else %} is-zayif{% endif %}" style="--p: {{ p }}">
-            <span class="hiz__halka">
-              <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="hiz__iz" cx="32" cy="32" r="28"/><circle class="hiz__dolu" cx="32" cy="32" r="28" pathLength="100"/></svg>
-              <b data-hiz-sayi="{{ p }}">{{ p }}</b><span class="sr-only"> / 100</span>
-            </span>
-            <span class="hiz__ad">{{ hz_ad }}</span>
-          </li>
-          {%- endfor %}
-        </ul>
-      </div>
-      {%- endif %}
-
       <!-- Ücretsiz site kontrolü: adres yazılınca teklif formu "Site yenileme" ve hazır mesajla dolar;
            gönderim (ve KVKK onayı) teklif formundan yapılır. -->
       {%- assign k_hizmet = "" -%}
@@ -652,7 +617,6 @@
           </div>
         </div>
       </dialog>
-      </div>
     </section>
     {%- endif %}
 

@@ -354,21 +354,6 @@ collections:
               - { name: fiyat, label: Fiyat (TL), widget: number, value_type: int, min: 0, hint: "Yalnızca sayı. Örnek: 750" }
               - { name: aylik, label: Aylık ücret, widget: boolean, default: false, required: false, hint: "Açıksa tek seferlik toplama eklenmez, “/ ay” olarak ayrıca gösterilir." }
 
-      # ---------- Hız puanları ----------
-      - name: hiz
-        icon: speed
-        label: Hız puanları
-        description: "“Bu site ne kadar hızlı?” kartındaki Google Lighthouse puanları. Yeniden ölçmek için pagespeed.web.dev'e sitenin adresini yaz ve “Mobil” sekmesindeki puanları gir."
-        file: _data/hiz.yml
-        fields:
-          - { name: goster, label: Kartı göster, widget: boolean, default: true, required: false }
-          - { name: tarih, label: Ölçüm tarihi, widget: string, hint: "Örnek: 20 Aralık 2026" }
-          - { name: tarih_en, label: Ölçüm tarihi (İngilizce), widget: string, required: false, hint: "Örnek: 20 December 2026" }
-          - { name: performans, label: Performans, widget: number, value_type: int, min: 0, max: 100 }
-          - { name: erisilebilirlik, label: Erişilebilirlik, widget: number, value_type: int, min: 0, max: 100 }
-          - { name: en_iyi_uygulamalar, label: En iyi uygulamalar, widget: number, value_type: int, min: 0, max: 100 }
-          - { name: seo, label: SEO, widget: number, value_type: int, min: 0, max: 100 }
-
       # ---------- SSS ----------
       - name: sss
         icon: help

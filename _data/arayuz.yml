@@ -135,15 +135,6 @@ tr:
   hesap_teklif: Bu seçimle teklif al
   hesap_mesaj: "Fiyat hesaplayıcıdaki seçimim:"
   hesap_tahmini: Tahmini
-  hiz_baslik: Bu site ne kadar hızlı?
-  hiz_alt: Google'ın ücretsiz ölçüm aracıyla, telefon görünümünde ölçüldü. Sizin siteniz de aynı özenle hazırlanır.
-  hiz_performans: Performans
-  hiz_erisilebilirlik: Erişilebilirlik
-  hiz_en_iyi: En iyi uygulamalar
-  hiz_seo: SEO
-  hiz_olcum: Ölçüm
-  hiz_kendin: Kendiniz ölçün
-  hiz_kendin_not: Sonuç, bağlantıya göre birkaç puan değişebilir.
   kontrol_baslik: Siteniz var mı? Ücretsiz kontrol edelim
   kontrol_alt: Sitenizin adresini yazın; hızını, telefona uyumunu, Google'daki görünürlüğünü ve güvenliğini hemen ölçelim.
   kontrol_m1: Hız
@@ -401,15 +392,6 @@ en:
   hesap_teklif: Get a quote with this selection
   hesap_mesaj: "My selection in the price calculator:"
   hesap_tahmini: Estimate
-  hiz_baslik: How fast is this site?
-  hiz_alt: Measured in mobile view with Google's free testing tool. Your site gets the same care.
-  hiz_performans: Performance
-  hiz_erisilebilirlik: Accessibility
-  hiz_en_iyi: Best practices
-  hiz_seo: SEO
-  hiz_olcum: Measured on
-  hiz_kendin: Measure it yourself
-  hiz_kendin_not: Results may vary by a few points depending on the connection.
   kontrol_baslik: Already have a site? Let us check it for free
   kontrol_alt: Enter your site's address and we'll instantly check its speed, mobile-friendliness, Google visibility and security.
   kontrol_m1: Speed
