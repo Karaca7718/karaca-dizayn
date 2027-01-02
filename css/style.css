@@ -4309,12 +4309,6 @@ a.kanit:focus-visible { outline: 2px solid #c0c0c6; outline-offset: 3px; }
 .kanit__yazi { display: grid; line-height: 1.25; }
 .kanit__yazi b { font-size: .9375rem; font-weight: 700; letter-spacing: -0.01em; }
 .kanit__yazi small { margin-top: 2px; font-size: .8125rem; color: var(--muted); }
-.kanit__halka { position: relative; flex: none; display: grid; place-items: center; width: 48px; height: 48px; }
-.kanit__halka svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-.kanit__halka circle { fill: none; stroke-width: 4; }
-.kanit__halka circle:first-child { stroke: rgba(22, 163, 74, .16); }
-.kanit__halka circle:last-child { stroke: #16a34a; stroke-linecap: round; stroke-dasharray: calc(var(--p) * 1) 100; }
-.kanit__halka b { font-size: .8125rem; font-weight: 800; letter-spacing: -0.02em; color: #15803d; font-variant-numeric: tabular-nums; }
 .kanit__yuzler { display: flex; flex: none; padding-left: 6px; }
 .kanit__yuzler img { width: 34px; height: 34px; margin-left: -10px; border-radius: 50%; object-fit: cover; background: #fff; box-shadow: 0 0 0 2.5px #fff, 0 4px 10px -4px rgba(0, 0, 0, .4); }
 
@@ -4551,9 +4545,6 @@ a { text-decoration-color: rgba(255, 255, 255, .3); }
 .kanit { background: var(--k-kart); color: #fff; box-shadow: inset 0 0 0 1px var(--k-cizgi), 0 18px 40px -22px rgba(0, 0, 0, .9); }
 a.kanit:hover { box-shadow: inset 0 0 0 1px var(--k-cizgi-2), 0 22px 44px -22px rgba(0, 0, 0, .95); }
 .kanit__yuzler img { box-shadow: 0 0 0 2.5px #0d0d0f, 0 4px 10px -4px rgba(0, 0, 0, .8); }
-.kanit__halka circle:first-child { stroke: rgba(74, 222, 128, .18); }
-.kanit__halka circle:last-child { stroke: #4ade80; }
-.kanit__halka b { color: #4ade80; }
 
 .telefon__cerceve { background: linear-gradient(160deg, #3a3a40, #121214); }
 
@@ -4760,10 +4751,10 @@ a.kanit:hover { box-shadow: inset 0 0 0 1px var(--k-cizgi-2), 0 22px 44px -22px 
   .mnav__iz.is-acik { opacity: 1; }
   .mnav__iz b {
     position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--bej);
-    --sol: var(--iz-sol, 0px); --sag: var(--iz-sag, 0px); clip-path: polygon(var(--sol) 0, var(--sag) 0, var(--sag) 100%, var(--sol) 100%);
-    transition: --sol .5s cubic-bezier(.3, .7, .1, 1), --sag .26s cubic-bezier(.2, .7, .2, 1), background-color .25s ease;
+    --iz-a: var(--iz-sol, 0px); --iz-b: var(--iz-sag, 0px); clip-path: polygon(var(--iz-a) 0, var(--iz-b) 0, var(--iz-b) 100%, var(--iz-a) 100%);
+    transition: --iz-a .5s cubic-bezier(.3, .7, .1, 1), --iz-b .26s cubic-bezier(.2, .7, .2, 1), background-color .25s ease;
   }
-  .mnav__iz.is-sola b { transition: --sol .26s cubic-bezier(.2, .7, .2, 1), --sag .5s cubic-bezier(.3, .7, .1, 1), background-color .25s ease; }
+  .mnav__iz.is-sola b { transition: --iz-a .26s cubic-bezier(.2, .7, .2, 1), --iz-b .5s cubic-bezier(.3, .7, .1, 1), background-color .25s ease; }
   .mnav__iz i {
     position: absolute; left: -80px; bottom: 0; width: 160px; height: 100%;
     background: radial-gradient(50% 78% at 50% 100%, rgba(214, 198, 165, .3), rgba(214, 198, 165, .09) 55%, transparent);
@@ -4772,8 +4763,8 @@ a.kanit:hover { box-shadow: inset 0 0 0 1px var(--k-cizgi-2), 0 22px 44px -22px 
   .mnav__iz.is-gecici b { background: #e9e2d3; } .mnav__iz.is-gecici i { opacity: .7; }
   .mnav__iz.is-aninda :is(b, i) { transition: none; }
 }
-@property --sol { syntax: "<length>"; inherits: false; initial-value: 0px; }
-@property --sag { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --iz-a { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --iz-b { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @media (min-width: 1024px) and (max-width: 1199px) {
   .site-header .nav__brand { padding-right: 14px; }
   .site-header .mnav__link { padding: 0 10px; font-size: .8438rem; }
@@ -5183,7 +5174,7 @@ html:not(.js) .vt__form { display: none; }
 @media (max-width: 1179px) { .vt { --tel-pay: .517; } } /* burada telefon daha az taşar */
 /* dar sol sütun: kartlar kısalır */
 @media (min-width: 1024px) and (max-width: 1239px), (min-width: 760px) and (max-width: 1023px) and (max-height: 719px) {
-  .vt .kanit { gap: 8px; padding: 6px 12px 6px 6px; } .vt .kanit__yazi small { display: none; } .vt .kanit__yazi b { white-space: nowrap; } .vt .kanit__halka { width: 38px; height: 38px; }
+  .vt .kanit { gap: 8px; padding: 6px 12px 6px 6px; } .vt .kanit__yazi small { display: none; } .vt .kanit__yazi b { white-space: nowrap; }
 }
 /* telefon: vitrin başlığı, site, altında ad ve tür; kalan yükseklik yine vitrinindir.
    Bütün aralıklar tek ölçü (--ara): menüden "Ne yapıyoruz" yazısına kadar. Yazıların satır payı (--sh: satır yüksekliği)
