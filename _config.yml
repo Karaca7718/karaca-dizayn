@@ -24,3 +24,6 @@ defaults:
     values:
       layout: yazi
       lang: tr
+
+# Alt bilgideki "© 2026" yazısı: sitenin kuruluş yılı, her yıl değişmez
+kurulus_yili: 2026

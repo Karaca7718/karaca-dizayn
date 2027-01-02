@@ -81,8 +81,6 @@ document.addEventListener('DOMContentLoaded', () => {
   setupKontrol(); setupEkranDisiDurdur(); setupSerit();
   setupAltCubuk();
 
-  const year = document.querySelector('[data-year]');
-  if (year) year.textContent = new Date().getFullYear();
 });
 
 // ---------- Telefonda açılan menü ----------

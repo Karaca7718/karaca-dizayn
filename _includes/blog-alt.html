@@ -3,7 +3,7 @@
 {%- assign tam_ad = g.ad | append: " " | append: g.soyad | strip -%}
   <footer class="legal-footer">
     <div class="container legal-footer__inner">
-      <p>© {{ site.time | date: "%Y" }} {{ g.site_adi | default: tam_ad | escape }}</p>
+      <p>© {{ site.kurulus_yili }} {{ g.site_adi | default: tam_ad | escape }}</p>
       <nav class="legal-footer__nav" aria-label="{{ t.alt_bilgi }}">
         <a href="{{ '/' | relative_url }}">{{ t.ana_sayfa }}</a>
         <a href="{{ '/' | relative_url }}#{{ t.id.hizmetler }}">{{ t.menu.hizmetler }}</a>
