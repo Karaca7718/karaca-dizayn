@@ -4723,18 +4723,18 @@ a.kanit:hover { box-shadow: inset 0 0 0 1px var(--k-cizgi-2), 0 22px 44px -22px 
 @supports (overflow: clip) { .spot { overflow: clip; } }
 
 /* ==========================================================
-   SİTE ZEMİNİ: siyah üstünde ipek gibi akan ince çizgiler (şampanya beji -> gümüş), ekrana sabit durur
-   (_includes/site-fon.html, assets/zemin.svg; telefonda assets/zemin-tel.svg). Girişte belirgindir,
+   SİTE ZEMİNİ: oluklu camın ardından sağ üstten süzülen şampanya beji ışık, ekrana sabit durur
+   (_includes/site-fon.html, assets/zemin-cam.webp; telefonda assets/zemin-cam-tel.webp). Girişte belirgindir,
    sayfa kayınca hafifler ki yazılar rahat okunsun. Hareket yok: tek sefer çizilir, kaydırma akıcı kalır.
    ========================================================== */
 body { background: transparent; }
 body::before { content: none; }
-.site-fon { position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; background: linear-gradient(180deg, #0a0a0b, #000); }
-.site-fon__cizgi { position: absolute; inset: 0; background: url("../assets/zemin.svg") center / cover no-repeat; opacity: .38; transition: opacity .39s ease; will-change: opacity; }
+.site-fon { position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; background: #030303; }
+.site-fon__cizgi { position: absolute; inset: 0; background: url("../assets/zemin-cam.webp") right top / cover no-repeat; opacity: .52; transition: opacity .39s ease; will-change: opacity; }
 .ana-sayfa .site-fon__cizgi:not(.is-sonuk) { opacity: 1; }
 @media (max-width: 1023px) and (orientation: portrait), (max-width: 600px) {
-  .site-fon__cizgi { background-image: url("../assets/zemin-tel.svg"); opacity: .3; }
-  .ana-sayfa .site-fon__cizgi:not(.is-sonuk) { opacity: .75; }
+  .site-fon__cizgi { background-image: url("../assets/zemin-cam-tel.webp"); opacity: .5; }
+  .ana-sayfa .site-fon__cizgi:not(.is-sonuk) { opacity: .95; }
 }
 .site-footer, .legal-footer { background: transparent !important; }
 @media print { .site-fon { display: none; } }
