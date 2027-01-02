@@ -38,7 +38,7 @@ liste:
 # Hizmet kartlarının altındaki satırlar (yalnızca Türkçe sayfada). Teklif formundaki "Hangi hizmet?" listesine de eklenir.
 sektorler:
   - ad: Restoran ve kafe sitesi
-    ikon: isletme
+    ikon: restoran
     aciklama: Güncel menü ve fiyat, çalışma saatleri, yol tarifi ve masa ayırtma isteği.
     link: /restoran-kafe-web-sitesi/
   - ad: Kişisel ve portföy sitesi

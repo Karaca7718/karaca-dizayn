@@ -121,7 +121,7 @@ collections:
             hint: "Hizmet kartlarının altındaki satırlar (yalnızca Türkçe sayfada)."
             fields:
               - { name: ad, label: Ad, widget: string }
-              - { name: ikon, label: Simge, widget: string, required: false, hint: "Teklif formundaki listede görünür: isletme, tasarim, bakim, mobil" }
+              - { name: ikon, label: Simge, widget: string, required: false, hint: "Teklif formundaki listede ve girişin altındaki kayan şeritte görünür: restoran, isletme, tasarim, bakim, mobil" }
               - { name: aciklama, label: Açıklama, widget: string }
               - { name: link, label: Sayfa adresi, widget: string, hint: "Örnek: /restoran-kafe-web-sitesi/" }
 
@@ -204,7 +204,7 @@ collections:
         label: Yetenekler
         file: _data/yetenekler.yml
         fields:
-          - { name: aciklama, label: Bölüm açıklaması, widget: text, required: false, hint: "Buradaki tüm yetenekler giriş bölümündeki kayan “Kullandığımız teknolojiler” şeridinde görünür. HTML, CSS, JavaScript, React gibi bilinen teknolojiler logosuyla çıkar." }
+          - { name: aciklama, label: Bölüm açıklaması, widget: text, required: false, hint: "Bu liste şu an sitede gösterilmiyor. Girişin altındaki kayan şeritte Hizmetler bölümündeki hizmetler görünür." }
           - name: kok_saldi
             label: "Kök saldı (rahatça kullandıkların)"
             label_singular: Yetenek

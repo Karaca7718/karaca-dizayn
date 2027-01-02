@@ -125,12 +125,10 @@
 
     <!-- ============ GİRİŞ (HERO) ============
          Yazılar panelden (Giriş ve genel bilgiler) gelir.
-         Kayan şeritteki teknolojiler Yetenekler listesinden gelir;
-         logoları _data/teknoloji_ikonlari.yml dosyasında. -->
+         Alttaki kayan şeritte panelin Hizmetler bölümündeki hizmetler görünür. -->
     {%- assign durum_parca = g.durum | split: " · " -%}
     {%- assign durum_ust = durum_parca[0] -%}
     {%- assign durum_alt = g.durum | remove_first: durum_ust | remove_first: " · " -%}
-    {%- assign teknolojiler = y.kok_saldi | concat: y.buyuyor | concat: y.filizleniyor -%}
     <section class="hero hero--full" aria-labelledby="hero-baslik">
       <div class="spot" data-hero>
         {%- comment %} Canlı vitrin: ziyaretçi adını yazar, işletme türünü seçer; ortadaki tarayıcı ve telefonda o adla
@@ -219,20 +217,19 @@
           <p class="sr-only" role="status" data-vt-durum></p>
           </div>
         </div>
-        {%- if teknolojiler.size > 0 %}
+        {%- if hz.liste.size > 0 %}
+        {%- assign serit_adet = hz.liste.size | plus: hz.sektorler.size -%}
+        {%- if serit_adet < 6 %}{% assign kopyalar = 6 %}{% else %}{% assign kopyalar = 4 %}{% endif %}
         <div class="spot__band">
-          <p class="spot__caption"><span>{{ t.teknolojiler }}</span></p>
-          {%- if teknolojiler.size < 4 %}{% assign kopyalar = 1 %}{% else %}{% assign kopyalar = 4 %}{% endif %}
-          <div class="marquee{% if kopyalar == 1 %} marquee--static{% endif %}">
-            <ul class="marquee__track">
+          <div class="marquee">
+            <ul class="marquee__track" aria-label="{{ hz.baslik | default: t.hizmetler_baslik | escape }}">
               {%- for kopya in (1..kopyalar) %}
-              {%- for t in teknolojiler %}
-              {%- assign anahtar = t.ad | downcase | strip -%}
-              {%- assign ikon = site.data.teknoloji_ikonlari[anahtar] %}
-              <li{% if kopya > 1 %} aria-hidden="true"{% endif %}>
-                {%- if ikon %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ikon }}"/></svg>{% else %}<i class="marquee__dot" aria-hidden="true"></i>{% endif -%}
-                <span>{{ t.ad | escape }}</span>
-              </li>
+              {%- for sv in hz.liste %}
+              {%- assign s_ikon = sv.ikon | default: TR.hizmetler.liste[forloop.index0].ikon %}
+              <li{% if kopya > 1 %} aria-hidden="true"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true">{% include hizmet-ikon.html ad=s_ikon %}</svg><span>{{ sv.ad | escape }}</span></li>
+              {%- endfor %}
+              {%- for sv in hz.sektorler %}
+              <li{% if kopya > 1 %} aria-hidden="true"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true">{% include hizmet-ikon.html ad=sv.ikon %}</svg><span>{{ sv.ad | escape }}</span></li>
               {%- endfor %}
               {%- endfor %}
             </ul>
@@ -260,17 +257,7 @@
         <article class="service" data-reveal style="--i: {{ forloop.index0 | modulo: 4 }}">
           <span class="service__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24">
-            {%- case sv_ikon -%}
-            {%- when "kurumsal" -%}<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/>
-            {%- when "isletme" -%}<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/>
-            {%- when "yenileme" -%}<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>
-            {%- when "eticaret" -%}<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
-            {%- when "bakim" -%}<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-            {%- when "mobil" -%}<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>
-            {%- when "seo" -%}<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-            {%- when "hiz" -%}<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>
-            {%- else -%}<rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/>
-            {%- endcase -%}
+            {%- include hizmet-ikon.html ad=sv_ikon -%}
             </svg>
           </span>
           <h3>{{ sv.ad | escape }}</h3>

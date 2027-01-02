@@ -771,6 +771,7 @@ const SELECT_IKONLARI = {
   eticaret: '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
   isletme: '<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/>',
   yenileme: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  restoran: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
   paket: '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12M3.29 7 12 12l8.71-5"/>',
   bos: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/>',
 };
@@ -1269,13 +1270,13 @@ function setupEkranDisiDurdur() {
   ogeler.forEach((o) => io.observe(o));
 }
 
-// ============ Teknolojiler şeridi: pürüzsüz kayma ============
+// ============ Hizmetler şeridi: pürüzsüz kayma ============
 // Şerit her karede ekran pikselinin tam üçte birleriyle ilerler (ör. 1⅓). Rastgele küsuratta (ör. 0,96) yazılar
 // yavaş yavaş bulanıp netleşir ve titrer gibi görünür; düzenli adımda bu döngü gözün seçemeyeceği kadar hızlıdır.
 // Fareyle üstüne gelince bir anda değil, yavaşlayarak durur; çekilince yumuşakça hızlanır.
 function setupSerit() {
-  const HIZ = 80; // saniyede yaklaşık piksel
-  document.querySelectorAll('.marquee:not(.marquee--static)').forEach((serit) => {
+  const HIZ = 120; // saniyede yaklaşık piksel
+  document.querySelectorAll('.marquee').forEach((serit) => {
     const yol = serit.querySelector('.marquee__track');
     const anim = yol && yol.getAnimations ? yol.getAnimations()[0] : null;
     if (!anim) return;
