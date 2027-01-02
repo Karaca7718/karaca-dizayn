@@ -495,6 +495,11 @@
                 <span>{{ t.ornek_ac }}</span>
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
               </a>
+              {%- if wa != "" %}
+              {%- comment %} WhatsApp'ta hazır mesajla açılır; mesajda örneğin adı ve türü yazar {% endcomment %}
+              {%- assign o_mesaj = t.ornek_iste_mesaj | replace: "AD", o.ad | replace: "TUR", o.tur %}
+              <a class="lg-btn lg-btn--xl lg-btn--primary ornek__iste" href="https://wa.me/{{ wa }}?text={{ o_mesaj | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener" aria-label="{{ t.ornek_iste }}: {{ o.ad | escape }} (WhatsApp)"><span>{{ t.ornek_iste }}</span></a>
+              {%- endif %}
             </div>
           </div>
         </article>

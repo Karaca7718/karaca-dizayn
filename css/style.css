@@ -4933,6 +4933,8 @@ body:has(.spot[data-hero]):not(:has(.site-header.is-scrolled)) .site-fon__cizgi 
 @media (hover: hover) { .ornek.is-onde:hover .ornek__tel { transform: translateY(-10px); } }
 @media (prefers-reduced-motion: reduce) { .ornek__tel { transition: none; } .ornek.is-onde:hover .ornek__tel { transform: none; } }
 .section__head:has(+ .deste--ornek) .section__sub { text-wrap: balance; }
+/* "Örneği gezin" ve "Bu tasarımı istiyorum" (WhatsApp): sığarsa yan yana, sığmazsa eşit genişlikte alt alta */
+.ornek .project__links { gap: 10px; } .ornek .project__links .lg-btn { flex: 1 1 auto; justify-content: center; padding-inline: 16px; font-size: .9063rem; white-space: nowrap; }
 /* Menüde "Örnek Tasarımlar": dar bilgisayar ekranında kısa adı görünür */
 .mnav__kisa { display: none; }
 @media (min-width: 1024px) and (max-width: 1279px) { .mnav__uzun { display: none; } .mnav__kisa { display: inline; } }

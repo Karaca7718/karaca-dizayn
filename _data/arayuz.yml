@@ -80,6 +80,8 @@ tr:
   ozellikler: Öne çıkan özellikler
   canli_link: Canlı link
   ornek_ac: Örneği gezin
+  ornek_iste: Bu tasarımı istiyorum
+  ornek_iste_mesaj: 'Merhaba, sitenizdeki "AD" (TUR) örnek tasarımını beğendim. İşletmem için buna benzer bir site istiyorum.'
   ornek_etiket: Örnek tasarım
   ornek_gorsel: için örnek web sitesi tasarımı
   ornek_onceki: Önceki örnek
@@ -341,6 +343,8 @@ en:
   ozellikler: Key features
   canli_link: Live link
   ornek_ac: Explore the sample
+  ornek_iste: I want this design
+  ornek_iste_mesaj: 'Hi, I like the "AD" sample design on your site. I would like a similar website for my business.'
   ornek_etiket: Sample design
   ornek_gorsel: sample website design
   ornek_onceki: Previous sample
