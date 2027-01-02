@@ -4648,7 +4648,8 @@ a.kanit:hover { box-shadow: inset 0 0 0 1px var(--k-cizgi-2), 0 22px 44px -22px 
   .site-header .mnav { position: relative; }
   .site-header .mnav.has-iz .mnav__link::after { display: none; }
   .site-header .mnav.has-iz .mnav__link { z-index: 1; }
-  .mnav__iz { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .18s ease; }
+  /* overflow: hidden konmaz: ilk ve son bağlantıda ışığın dışa taşan yanı düz bir çizgiyle kesiliyordu */
+  .mnav__iz { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .18s ease; }
   .mnav__iz.is-acik { opacity: 1; }
   .mnav__iz b {
     position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--bej);
