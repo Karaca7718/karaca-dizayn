@@ -53,6 +53,7 @@ tr:
     iletisim: Teklif al
   one_cikan_hizmetler: Öne çıkan hizmetler
   ucretsiz_teklif_al: Ücretsiz teklif al
+  hero_ornekler: Örnekleri görün
   hero_proje_ust: canlı proje
   hero_proje_alt: Hepsi yayında, deneyin
   neler_dahil: Neler dahil
@@ -311,6 +312,7 @@ en:
     iletisim: Get a quote
   one_cikan_hizmetler: Featured services
   ucretsiz_teklif_al: Get a free quote
+  hero_ornekler: See samples
   hero_proje_ust: live projects
   hero_proje_alt: All online, try them
   neler_dahil: What's included

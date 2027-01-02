@@ -153,6 +153,11 @@
             </h1>
           </div>
           <p class="spot__lede vt__lede">{{ g.giris | escape }}</p>
+          <!-- Yalnızca telefonda görünür (css: .vt__dugmeler); bilgisayarda "Teklif al" menüdedir -->
+          <div class="vt__dugmeler">
+            <a class="vt__dugme vt__dugme--dolu" href="#{{ t.id.iletisim }}">{{ t.ucretsiz_teklif_al }}</a>
+            <a class="vt__dugme vt__dugme--cizgi" href="#{{ t.id.ornekler }}">{{ t.hero_ornekler }}</a>
+          </div>
           {%- if g.etiketler.size > 0 %}
           <ul class="spot__tags" aria-label="{{ t.one_cikan_hizmetler }}">
             {%- for e in g.etiketler %}
