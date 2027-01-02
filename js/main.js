@@ -72,19 +72,30 @@ document.addEventListener('DOMContentLoaded', () => {
   setupAltCubuk();
   // Kalanlar açılışı bekletmez: tarayıcı boş kaldıkça sırayla kurulur
   sonraKur([setupSerit, setupCopyEmail, setupContactForm, setupHeroGlow, setupAutoUpdate, setupSelects, setupPlanCta,
-    setupTest, setupHesap, setupHiz, setupTelefon, setupKontrol, ...setupUzak()]);
+    setupTest, setupHesap, setupHiz, setupTelefon, setupKontrol], setupUzak());
 });
 
 // ---------- Açılışı hafifletme ----------
-// İşler boş anlarda birer birer yapılır. Ziyaretçi bir yere dokunur ya da yazarsa beklemeden hepsi tamamlanır.
+// İşler boş anlarda birer birer yapılır. Ziyaretçi bir yere dokunur ya da yazarsa düğmeler beklemeden hazırlanır.
+// Bölümler basma anında açılmaz: sayfa kayar, tıklama boşa giderdi. Sayfa içi bir bağlantıya tıklanınca hepsi açılır.
 const bosAnda = (is) => (window.requestIdleCallback ? requestIdleCallback(is, { timeout: 500 }) : setTimeout(is, 30));
-function sonraKur(isler) {
+function sonraKur(isler, bolumler) {
   const olaylar = ['pointerdown', 'keydown', 'focusin'];
-  const yap = () => { const is = isler.shift(); try { is(); } catch (e) { setTimeout(() => { throw e; }); } };
-  const bitir = () => { while (isler.length) yap(); birak(); };
-  const birak = () => olaylar.forEach((o) => document.removeEventListener(o, bitir, true));
-  const sira = () => { if (!isler.length) { birak(); return; } yap(); bosAnda(sira); };
-  olaylar.forEach((o) => document.addEventListener(o, bitir, true));
+  const yap = (liste) => { const is = liste.shift(); try { is(); } catch (e) { setTimeout(() => { throw e; }); } };
+  let basili = false;
+  const hazirla = (e) => { if (e && e.type === 'pointerdown') basili = true; while (isler.length) yap(isler); };
+  const birakti = () => { basili = false; };
+  const baglanti = (e) => { if (e.target.closest && e.target.closest('a[href*="#"]')) { hazirla(); while (bolumler.length) yap(bolumler); } };
+  const birak = () => { olaylar.forEach((o) => document.removeEventListener(o, hazirla, true)); document.removeEventListener('click', baglanti, true); ['pointerup', 'pointercancel'].forEach((o) => document.removeEventListener(o, birakti, true)); };
+  const sira = () => {
+    const liste = isler.length ? isler : bolumler;
+    if (!liste.length) { birak(); return; }
+    if (basili) { setTimeout(sira, 120); return; } // parmak ya da fare basılıyken yerleşim değişmesin
+    yap(liste); bosAnda(sira);
+  };
+  olaylar.forEach((o) => document.addEventListener(o, hazirla, true));
+  document.addEventListener('click', baglanti, true);
+  ['pointerup', 'pointercancel'].forEach((o) => document.addEventListener(o, birakti, true));
   bosAnda(sira);
 }
 
