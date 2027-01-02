@@ -5144,9 +5144,9 @@ html:not(.js) .vt__form { display: none; }
 @media (min-width: 1024px), (min-width: 760px) and (max-height: 719px) {
   /* --pay: tarayıcı dışında kalan her şeyin yüksekliği (menü, başlık, form, hizmetler şeridi) */
   /* --vt-en: örnek sitenin genişliği; altındaki form da aynı genişliktedir ki kenarları hizalı dursun */
-  /* Simetri: solda ve sağda aynı boşluk (1.5 pay), iki kutunun arasında 1 pay. Sağdaki kutuya telefonun taşan kısmı (--tel) da dahildir. */
-  .vt { --pay: 468px; --tel-pay: .577; --vt-yer: min(45.4vw, 892px); --vt-form: min(44vw, 460px); --vt-en: min(var(--vt-yer), max(300px, (100vh - var(--pay)) * 1.86)); --vt-sag: max(var(--vt-en), var(--vt-form)); --tel: max(0px, var(--vt-en) * var(--tel-pay) - var(--vt-sag) / 2);
-    display: grid; grid-template-columns: minmax(20px, 1.5fr) minmax(0, max-content) minmax(28px, 1fr) calc(var(--vt-sag) + var(--tel)) minmax(20px, 1.5fr); align-items: center; width: calc(100% + 2 * var(--gutter)); max-width: 2200px; margin-inline: calc(-1 * var(--gutter)); align-self: center; }
+  /* Simetri: solda ve sağda aynı boşluk (1.5 pay), iki kutunun arasında yarım pay (yazılar vitrine yakın dursun). --vt-boy: vitrinin boyu (1 = sığan en büyük). Sağdaki kutuya telefonun taşan kısmı (--tel) da dahildir. */
+  .vt { --pay: 468px; --tel-pay: .577; --vt-yer: min(45.4vw, 892px); --vt-form: min(44vw, 460px); --vt-boy: .86; --vt-en: calc(min(var(--vt-yer), max(330px, (100vh - var(--pay)) * 1.86)) * var(--vt-boy)); --vt-sag: max(var(--vt-en), var(--vt-form)); --tel: max(0px, var(--vt-en) * var(--tel-pay) - var(--vt-sag) / 2);
+    display: grid; grid-template-columns: minmax(20px, 1.5fr) minmax(0, max-content) minmax(28px, .5fr) calc(var(--vt-sag) + var(--tel)) minmax(20px, 1.5fr); align-items: center; width: calc(100% + 2 * var(--gutter)); max-width: 2200px; margin-inline: calc(-1 * var(--gutter)); align-self: center; }
   /* alttaki hizmetler şeridinin kenar boşluğu (--kenar): dar pencerede 20px, 1440'ta 32px, 1920'de ~120px. --sol: menü hizasından kayma. */
   .hero--full .spot { --kenar: max(20px, 32px + (100vw - 1440px) * .18); --sol: max(0px, max(var(--gutter), (100vw - 1240px) / 2) - var(--kenar)); }
   .vt__sol { grid-column: 2; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
@@ -5164,16 +5164,19 @@ html:not(.js) .vt__form { display: none; }
   .vt__sahne { flex: none; min-height: 0; container-type: normal; margin: 0 0 calc(3.2cqw + 10px); }
   .vt__kutu { width: var(--vt-en); }
 }
-@supports (height: 100svh) { @media (min-width: 1024px), (min-width: 760px) and (max-height: 719px) { .vt { --vt-en: min(var(--vt-yer), max(300px, (100svh - var(--pay)) * 1.86)); } } }
+@supports (height: 100svh) { @media (min-width: 1024px), (min-width: 760px) and (max-height: 719px) { .vt { --vt-en: calc(min(var(--vt-yer), max(330px, (100svh - var(--pay)) * 1.86)) * var(--vt-boy)); } } }
 /* alçak ekran: aralıklar kısalır, tarayıcıya yer kalır */
 @media (min-width: 1240px) and (max-height: 819px) {
-  .vt { --pay: 413px; --vt-form: min(44vw, 578px); }
+  .vt { --pay: 413px; --vt-form: min(44vw, 500px); }
 }
 @media (min-width: 1240px) and (max-height: 699px) { .vt { --pay: 398px; } }
 /* dar ya da alçak ekran: altı tür adın yanına sığmaz; türler kendi satırında */
 @media (min-width: 640px) and (max-width: 1339px), (min-width: 1240px) and (max-height: 819px) {
   .vt__form { grid-template-columns: minmax(0, 1fr); gap: 6px; } .vt__tur { flex: 1 1 auto; padding: 0 4px; }
 }
+/* vitrin dar kalınca da öyle: ad kutusu sıkışmasın */
+@container (max-width: 640px) { .vt__sag .vt__form { grid-template-columns: minmax(0, 1fr); gap: 6px; } .vt__sag .vt__tur { flex: 1 1 auto; padding: 0 4px; } }
+@container (max-width: 700px) { :lang(en) .vt__sag .vt__form { grid-template-columns: minmax(0, 1fr); gap: 6px; } :lang(en) .vt__sag .vt__tur { flex: 1 1 auto; padding: 0 4px; } }
 @media (max-width: 1179px) { .vt { --tel-pay: .517; } } /* burada telefon daha az taşar */
 /* dar sol sütun: kartlar kısalır */
 @media (min-width: 1024px) and (max-width: 1239px), (min-width: 760px) and (max-width: 1023px) and (max-height: 719px) {

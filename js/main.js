@@ -1327,7 +1327,7 @@ function setupEkranDisiDurdur() {
 // yavaş yavaş bulanıp netleşir ve titrer gibi görünür; düzenli adımda bu döngü gözün seçemeyeceği kadar hızlıdır.
 // Fareyle üstüne gelince bir anda değil, yavaşlayarak durur; çekilince yumuşakça hızlanır.
 function setupSerit() {
-  const HIZ = 120; // saniyede yaklaşık piksel
+  const HIZ = 80; // saniyede yaklaşık piksel
   document.querySelectorAll('.marquee').forEach((serit) => {
     const yol = serit.querySelector('.marquee__track');
     const anim = yol && yol.getAnimations ? yol.getAnimations()[0] : null;
@@ -1347,7 +1347,7 @@ function setupSerit() {
 
     if (!window.matchMedia('(hover: hover)').matches) return;
     // Yavaşlarken konum her karede elle ilerletilir: tarayıcı, hızı sürekli değiştirilen animasyonu yerinde donduruyor.
-    let kare = 0, oran = 1;
+    let kare = 0, oran = 1, niyet = 0;
     const git = (hedef) => {
       cancelAnimationFrame(kare); const bas = oran, t0 = performance.now(); let once = t0;
       anim.playbackRate = 0;
@@ -1360,8 +1360,9 @@ function setupSerit() {
       };
       kare = requestAnimationFrame(adim);
     };
-    serit.addEventListener('pointerenter', () => git(0));
-    serit.addEventListener('pointerleave', () => git(1));
+    // Fare yalnızca üstünden geçip gidiyorsa şerit hiç yavaşlamaz (takılma gibi görünüyordu)
+    serit.addEventListener('pointerenter', () => { clearTimeout(niyet); niyet = setTimeout(() => git(0), 220); });
+    serit.addEventListener('pointerleave', () => { clearTimeout(niyet); if (oran < 1 || anim.playbackRate !== 1) git(1); });
   });
 }
 

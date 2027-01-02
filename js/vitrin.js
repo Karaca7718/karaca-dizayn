@@ -33,11 +33,13 @@
 
   // ---------- kuaför: harflerin altından saç sarkar ----------
   class Sac {
-    constructor(tuval) { this.t = tuval; this.c = tuval.getContext('2d'); this.uz = 1; this.ruzgar = 0; this.teller = []; }
+    constructor(tuval) { this.t = tuval; this.c = tuval.getContext('2d'); this.uz = 1; this.ruzgar = 0; this.teller = []; this.anahtar = ''; }
     hazirla(metin, dik) {
       const W = this.t.clientWidth, H = this.t.clientHeight; if (!W || !H) return;
-      const d = Math.min(2, devicePixelRatio || 1); this.W = W; this.H = H; this.d = d; this.t.width = W * d; this.t.height = H * d;
-      const y = YAZI.kuafor, s = sigdir(buyuk(metin), y, W * (dik ? .92 : .84), H * (dik ? .42 : .56)), p = s.p, n = s.satirlar.length;
+      const d = Math.min(2, devicePixelRatio || 1), y = YAZI.kuafor, anahtar = [metin, W, H, d, document.fonts ? document.fonts.check(y.f, metin) : 1].join('|');
+      if (anahtar === this.anahtar) return; this.anahtar = anahtar; // aynı ad aynı boyda ise hazır olan kullanılır
+      this.W = W; this.H = H; this.d = d; this.t.width = W * d; this.t.height = H * d;
+      const s = sigdir(buyuk(metin), y, W * (dik ? .92 : .84), H * (dik ? .42 : .56)), p = s.p, n = s.satirlar.length;
       const h = document.createElement('canvas'); h.width = this.t.width; h.height = this.t.height;
       const c = h.getContext('2d', { willReadFrequently: true }); c.scale(d, d);
       c.font = y.f.replace('100px', `${p}px`); c.textAlign = 'center'; c.textBaseline = 'alphabetic'; if ('letterSpacing' in c) c.letterSpacing = `${y.ara * p}px`;
@@ -225,12 +227,32 @@
 
   // ---------- kendiliğinden geçiş ----------
   // Fare ya da klavye önizlemenin üstündeyken tür değişmez: ziyaretçi hangi siteyi görüyorsa tıklayınca o açılır.
-  const SURE = 5500; let zaman = 0, ustunde = false;
-  function sonraki() { clearTimeout(zaman); if (secildi || ustunde || durdu()) return; zaman = setTimeout(() => { if (secildi || durdu() || kayiyor) return; turSec((tur + 1) % TUR.length, true); sonraki(); }, SURE); }
+  const SURE = 5500; let zaman = 0, onZaman = 0, ustunde = false;
+  // Sıradaki türün ağır işleri (saç, köpük, görselin açılması) geçişten önce, tarayıcının boş anında biter: geçişte alttaki şerit takılmasın.
+  const bosta = (is) => (window.requestIdleCallback ? requestIdleCallback(is, { timeout: 1500 }) : setTimeout(is, 60));
+  function onHazirla(i) {
+    if (i !== KUAFOR && i !== BERBER) return;
+    const m = ad || TUR[i].ornek;
+    ekranlar.forEach((e) => bosta(() => {
+      const W = e.el.clientWidth, H = e.el.clientHeight; if (!W || tur === i || secildi || kayiyor) return;
+      if (i === KUAFOR) e.sac.hazirla(m, H > W); else e.kopuk.hazirla(m, H > W, H <= W && W <= 480, !ekranlar[1].el.clientWidth);
+    }));
+  }
+  const acilsin = (i) => Promise.race([new Promise((r) => setTimeout(r, 600)), Promise.all(ekranlar.flatMap((e) => (e.el.clientWidth ? $$('img', e.siteler[i]) : [])).map((g) => (g.decode && g.currentSrc ? g.decode().catch(() => {}) : 0)))]);
+  function sonraki() {
+    clearTimeout(zaman); clearTimeout(onZaman); if (secildi || ustunde || durdu()) return;
+    const i = (tur + 1) % TUR.length; onZaman = setTimeout(() => onHazirla(i), 2000);
+    const buZaman = zaman = setTimeout(async () => {
+      if (secildi || durdu() || kayiyor) return;
+      await acilsin(i);
+      if (zaman !== buZaman || secildi || ustunde || durdu() || kayiyor) return; // beklerken ziyaretçi dokunduysa
+      turSec(i, true); sonraki();
+    }, SURE);
+  }
   const bekle = (d) => () => { ustunde = d; sonraki(); }, onizleme = $('[data-vt-gezin]');
   onizleme.addEventListener('pointerenter', bekle(true)); onizleme.addEventListener('pointerleave', bekle(false));
   onizleme.addEventListener('focus', bekle(true)); onizleme.addEventListener('blur', bekle(false));
-  const sec = () => { secildi = true; clearTimeout(zaman); };
+  const sec = () => { secildi = true; clearTimeout(zaman); clearTimeout(onZaman); };
 
   girdi.addEventListener('focus', () => { sec(); yaziTipleri(); kok.classList.add('is-yaziyor'); });
   girdi.addEventListener('blur', () => kok.classList.remove('is-yaziyor'));
