@@ -809,7 +809,8 @@ function setupToTop() {
   // Telefonda teklif formu ekrandayken gizlenir: yazıların ve alanların üstünü kapatmasın
   let formda = false;
   const dar = window.matchMedia('(max-width: 1023px)');
-  const uygula = () => btn.classList.toggle('is-visible', (gorunsun && !(formda && dar.matches)) || btn.classList.contains('is-firlat'));
+  let altta = false; // alt bilgideki dev isim ve kendi "Başa dön" bağlantısı görünürken düğme üstlerini kapatmasın
+  const uygula = () => btn.classList.toggle('is-visible', (gorunsun && !altta && !(formda && dar.matches)) || btn.classList.contains('is-firlat'));
   let zaman = 0;
   const bitir = () => {
     clearTimeout(zaman);
@@ -835,6 +836,8 @@ function setupToTop() {
     gorunsun = !entry.isIntersecting;
     uygula();
   }).observe(hero);
+  const dev = document.querySelector('.alt__dev');
+  if (dev) new IntersectionObserver(([entry]) => { altta = entry.isIntersecting; uygula(); }).observe(dev);
   const form = document.querySelector('[data-contact-form]');
   if (form) {
     new IntersectionObserver(([entry]) => {

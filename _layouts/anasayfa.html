@@ -1198,104 +1198,89 @@
   <!-- ============ ALT BİLGİ ============
        Yazılar panelden gelir: tanıtım cümlesi "Giriş ve genel bilgiler"de,
        profil linkleri "İletişim"de; projeler "Projeler"den. -->
+  <!-- Alt bilgi: solda çağrı, sağda bağlantılar, altta ekranı boydan boya kaplayan isim -->
   <footer class="site-footer">
-    <div class="container">
-      <!-- Üst menüyle aynı düzen: solda logo, ortada bölümler, sağda sosyal medya -->
-      <div class="footer__row">
-        <a class="nav__brand footer__brand" href="#" aria-label="{{ g0.site_adi | default: tam_ad | escape }} · {{ t.sayfa_basina }}">
-          <img class="nav__mark" src="{{ '/assets/logo-168.webp' | relative_url }}" alt="" width="52" height="52" loading="lazy">
-          <span>{{ g0.site_adi | default: tam_ad | escape }}</span>
-        </a>
-        <nav class="footer__nav" aria-label="{{ t.alt_bilgi }}">
-          <a href="#{{ t.id.hizmetler }}">{{ t.menu.hizmetler }}</a>
-          <a href="#{{ t.id.projeler }}">{{ t.menu.projeler }}</a>
-          {%- if site.data.ornekler.liste.size > 0 %}
-          <a href="#{{ t.id.ornekler }}">{{ t.menu.ornekler }}</a>
-          {%- endif %}
-          {%- if nd.liste.size > 0 %}
-          <a href="#{{ t.id.neden }}">{{ t.menu.neden }}</a>
-          {%- endif %}
-          {%- if sr.adimlar.size > 0 %}
-          <a href="#{{ t.id.surec }}">{{ t.menu.surec }}</a>
-          {%- endif %}
-          <a href="#{{ t.id.fiyatlar }}">{{ t.menu.fiyatlar }}</a>
-          <a href="#{{ t.id.hakkimda }}">{{ t.menu.hakkimda }}</a>
-          <a href="#{{ t.id.sss }}">{{ t.menu.sss }}</a>
-          {%- if lang != "en" and site.posts.size > 0 %}
-          <a href="{{ '/blog/' | relative_url }}">{{ t.blog }}</a>
-          {%- endif %}
-          <a href="#{{ t.id.iletisim }}">{{ t.menu.iletisim }}</a>
-        </nav>
-        {%- assign wa_listede = false -%}
-        {%- for l in i0.linkler %}{% assign a_ = l.ad | downcase | strip %}{% if a_ == "whatsapp" %}{% assign wa_listede = true %}{% endif %}{% endfor -%}
-        {%- if i0.linkler.size > 0 or wa != "" %}
-        <ul class="footer__social" aria-label="{{ t.sosyal }}">
-          {%- for l in i0.linkler %}
-          {%- assign anahtar = l.ad | downcase | strip -%}
-          {%- assign logo = site.data.sosyal_ikonlar[anahtar] %}
-          <li>
-            <a class="social social--{{ anahtar | replace: ' ', '-' }}" href="{{ l.adres | escape }}" target="_blank" rel="noopener" aria-label="{{ l.ad | escape }}">
-              {%- if logo %}
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ logo }}"/></svg>
-              {%- else %}
-              <span>{{ l.ad | slice: 0 | upcase }}</span>
+    <div class="alt">
+      <div class="alt__ust">
+        <div class="alt__cagri">
+          <p class="alt__baslik">{{ t.alt_cagri }}</p>
+          <div class="alt__dugmeler">
+            {%- if wa != "" %}
+            <a class="alt__dugme" href="https://wa.me/{{ wa }}?text={{ t.whatsapp_mesaj | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener"><span>{{ t.alt_whatsapp }}</span><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 8h17M12 2l6 6-6 6"/></svg></a>
+            {%- endif %}
+            {%- if i0.eposta %}
+            <a class="alt__dugme" href="mailto:{{ i0.eposta | escape }}"><span>{{ t.alt_eposta }}</span><b aria-hidden="true">@</b></a>
+            {%- endif %}
+          </div>
+        </div>
+        <div class="alt__sutunlar">
+          <nav class="alt__sutun alt__sutun--iki" aria-labelledby="alt-bolumler">
+            <p class="alt__ad" id="alt-bolumler">{{ t.bolumler }}</p>
+            <ul>
+              <li><a href="#{{ t.id.hizmetler }}">{{ t.menu.hizmetler }}</a></li>
+              <li><a href="#{{ t.id.projeler }}">{{ t.menu.projeler }}</a></li>
+              {%- if site.data.ornekler.liste.size > 0 %}
+              <li><a href="#{{ t.id.ornekler }}">{{ t.menu.ornekler }}</a></li>
               {%- endif %}
-            </a>
-          </li>
-          {%- endfor %}
-          {%- if wa != "" and wa_listede == false %}
-          <li>
-            <a class="social social--whatsapp" href="https://wa.me/{{ wa }}" target="_blank" rel="noopener" aria-label="WhatsApp">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ site.data.sosyal_ikonlar.whatsapp }}"/></svg>
-            </a>
-          </li>
+              {%- if nd.liste.size > 0 %}
+              <li><a href="#{{ t.id.neden }}">{{ t.menu.neden }}</a></li>
+              {%- endif %}
+              {%- if sr.adimlar.size > 0 %}
+              <li><a href="#{{ t.id.surec }}">{{ t.menu.surec }}</a></li>
+              {%- endif %}
+              <li><a href="#{{ t.id.fiyatlar }}">{{ t.menu.fiyatlar }}</a></li>
+              <li><a href="#{{ t.id.hakkimda }}">{{ t.menu.hakkimda }}</a></li>
+              <li><a href="#{{ t.id.sss }}">{{ t.menu.sss }}</a></li>
+              {%- if lang != "en" and site.posts.size > 0 %}
+              <li><a href="{{ '/blog/' | relative_url }}">{{ t.blog }}</a></li>
+              {%- endif %}
+              <li><a href="#{{ t.id.iletisim }}">{{ t.menu.iletisim }}</a></li>
+            </ul>
+          </nav>
+          {%- assign hs = site.pages | where: "layout", "hizmet" | where: "lang", lang | sort: "sira" %}
+          {%- if hs.size > 0 %}
+          <nav class="alt__sutun" aria-labelledby="alt-hizmetler">
+            <p class="alt__ad" id="alt-hizmetler">{{ t.menu.hizmetler }}</p>
+            <ul>
+              {%- for x in hs %}
+              <li><a href="{{ x.url | relative_url }}">{{ x.kisa_ad | escape }}</a></li>
+              {%- endfor %}
+            </ul>
+          </nav>
           {%- endif %}
-        </ul>
-        {%- endif %}
-        <!-- Instagram logosunun kendi renk geçişi -->
-        <svg class="glass-filter" aria-hidden="true" focusable="false">
-          <defs>
-            <radialGradient id="ig-renk" cx="30%" cy="107%" r="150%">
-              <stop offset="0" stop-color="#fdf497"/>
-              <stop offset=".05" stop-color="#fdf497"/>
-              <stop offset=".45" stop-color="#fd5949"/>
-              <stop offset=".6" stop-color="#d6249f"/>
-              <stop offset=".9" stop-color="#285aeb"/>
-            </radialGradient>
-          </defs>
-        </svg>
+          <div class="alt__sutun">
+            <p class="alt__ad" id="alt-iletisim">{{ t.iletisim_baslik }}</p>
+            <ul aria-labelledby="alt-iletisim">
+              {%- assign wa_listede = false %}
+              {%- for l in i0.linkler %}
+              {%- assign a_ = l.ad | downcase | strip %}{% if a_ == "whatsapp" %}{% assign wa_listede = true %}{% endif %}
+              <li><a href="{{ l.adres | escape }}" target="_blank" rel="noopener">{{ l.ad | escape }}</a></li>
+              {%- endfor %}
+              {%- if wa != "" and wa_listede == false %}
+              <li><a href="https://wa.me/{{ wa }}" target="_blank" rel="noopener">WhatsApp</a></li>
+              {%- endif %}
+              {%- if wa != "" %}
+              <li><a href="tel:+{{ wa }}" data-copy-tel="{{ i0.whatsapp | escape }}" title="{{ t.kopyalamak_icin }}">{{ i0.whatsapp | escape }}</a></li>
+              {%- endif %}
+              {%- if i0.eposta %}
+              <li><a href="mailto:{{ i0.eposta | escape }}" data-copy-email title="{{ t.kopyalamak_icin }}">{{ i0.eposta | escape }}</a></li>
+              {%- endif %}
+            </ul>
+          </div>
+        </div>
       </div>
 
-      {%- if i0.eposta or wa != "" %}
-      <ul class="footer__contact">
-        {%- if i0.eposta %}
-        <li><a href="mailto:{{ i0.eposta | escape }}" data-copy-email title="{{ t.kopyalamak_icin }}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.99 5.73a2 2 0 0 1-2.02 0L2 7"/></svg>{{ i0.eposta | escape }}</a></li>
-        {%- endif %}
-        {%- if wa != "" %}
-        <li><a href="tel:+{{ wa }}" data-copy-tel="{{ i0.whatsapp | escape }}" title="{{ t.kopyalamak_icin }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>{{ i0.whatsapp | escape }}</a></li>
-        {%- endif %}
-      </ul>
-      {%- endif %}
-
-      {%- assign hs = site.pages | where: "layout", "hizmet" | where: "lang", lang | sort: "sira" %}
-      {%- if hs.size > 0 %}
-      <nav class="footer__hizmet" aria-label="{{ t.hizmet_sayfalari }}">
-        {%- for x in hs %}
-        <a href="{{ x.url | relative_url }}">{{ x.kisa_ad | escape }}</a>
-        {%- endfor %}
-      </nav>
-      {%- endif %}
-
-      <div class="footer__bottom">
+      {% include dev-isim.html %}
+      <div class="alt__son">
         <p>© {{ site.kurulus_yili }} {{ g0.site_adi | default: tam_ad | escape }}. {{ t.haklar }}</p>
-        <nav class="footer__legal" aria-label="{{ t.yasal }}">
+        <nav class="alt__yasal" aria-label="{{ t.yasal }}">
           <a href="{{ t.kvkk_url | relative_url }}">{{ t.kvkk }}</a>
           <a href="{{ t.cerez_url | relative_url }}">{{ t.cerez }}</a>
           <a href="{{ t.gizlilik_url | relative_url }}">{{ t.gizlilik }}</a>
         </nav>
+        <a class="alt__yukari" href="#" data-basa>{{ t.basa_don }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
       </div>
     </div>
-
   </footer>
 
   <!-- Telefonda alt çubuk: giriş bölümü geçilince altta belirir; teklif formu ya da alt bilgi

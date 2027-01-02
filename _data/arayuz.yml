@@ -250,6 +250,9 @@ tr:
   sayfa_basina: Sayfanın başına dön
   sosyal: Sosyal medya
   alt_bilgi: Alt bilgi
+  alt_cagri: Yeni siteniz için hemen başlayalım
+  alt_whatsapp: WhatsApp'tan yazın
+  alt_eposta: E-posta gönderin
   bolumler: Bölümler
   iletisim_baslik: İletişim
   eposta_kopyala: E-postamızı kopyala
@@ -509,6 +512,9 @@ en:
   sayfa_basina: Back to the top of the page
   sosyal: Social media
   alt_bilgi: Footer
+  alt_cagri: Let's get started on your new site
+  alt_whatsapp: Message on WhatsApp
+  alt_eposta: Send an email
   bolumler: Sections
   iletisim_baslik: Contact
   eposta_kopyala: Copy our email
