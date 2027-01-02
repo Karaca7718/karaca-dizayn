@@ -245,14 +245,6 @@
   new MutationObserver(uyan).observe(spot, { attributes: true, attributeFilter: ['class'] });
   document.addEventListener('visibilitychange', uyan);
 
-  // Teklif: yazılan ad ve tür formdaki mesajın başına eklenir (önceki satır varsa değişir)
-  $('[data-vt-teklif]').addEventListener('click', () => {
-    const mesaj = document.getElementById('f-mesaj'); if (!ad || !mesaj) return;
-    const kalan = mesaj.value.split('\n').filter((l) => !l.startsWith(V.mesaj)).join('\n').replace(/^\n+/, '');
-    mesaj.value = `${V.mesaj} ${ad} (${TUR[tur].ad}). ${V.mesaj_son}\n${kalan ? `\n${kalan}` : '\n'}`;
-    mesaj.dispatchEvent(new Event('input', { bubbles: true }));
-  });
-
   // ---------- başlangıç ----------
   kok.style.setProperty('--vt-renk', RENK[0]);
   if (girdi.value.trim()) { ad = girdi.value.trim(); sec(); } // geri tuşuyla dönünce yazılan ad durur
