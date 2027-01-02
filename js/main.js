@@ -1374,7 +1374,7 @@ function setupEkranDisiDurdur() {
 // ============ Hizmetler şeridi: pürüzsüz kayma ============
 // Şerit her karede ekran pikselinin tam üçte birleriyle ilerler (ör. 1⅓). Rastgele küsuratta (ör. 0,96) yazılar
 // yavaş yavaş bulanıp netleşir ve titrer gibi görünür; düzenli adımda bu döngü gözün seçemeyeceği kadar hızlıdır.
-// Fareyle üstüne gelince bir anda değil, yavaşlayarak durur; çekilince yumuşakça hızlanır.
+// Fareyle üstüne gelince anında durur, çekilince kaldığı yerden devam eder (css: .spot__band:hover).
 function setupSerit() {
   const HIZ = 80; // saniyede yaklaşık piksel
   document.querySelectorAll('.marquee').forEach((serit) => {
@@ -1393,25 +1393,6 @@ function setupSerit() {
     ayarla();
     if ('ResizeObserver' in window) new ResizeObserver(ayarla).observe(yol);
     window.addEventListener('resize', ayarla, { passive: true });
-
-    if (!window.matchMedia('(hover: hover)').matches) return;
-    // Yavaşlarken konum her karede elle ilerletilir: tarayıcı, hızı sürekli değiştirilen animasyonu yerinde donduruyor.
-    let kare = 0, oran = 1, niyet = 0;
-    const git = (hedef) => {
-      cancelAnimationFrame(kare); const bas = oran, t0 = performance.now(); let once = t0;
-      anim.playbackRate = 0;
-      const adim = (t) => {
-        const k = Math.min(1, Math.max(0, (t - t0) / 600)), gecen = Math.max(0, Math.min(50, t - once)); once = t;
-        oran = bas + (hedef - bas) * (1 - (1 - k) ** 3);
-        if (k === 1 && hedef) { anim.playbackRate = 1; return; }
-        if (anim.playState !== 'paused') anim.currentTime += gecen * oran;
-        if (k < 1) kare = requestAnimationFrame(adim);
-      };
-      kare = requestAnimationFrame(adim);
-    };
-    // Fare yalnızca üstünden geçip gidiyorsa şerit hiç yavaşlamaz (takılma gibi görünüyordu)
-    serit.addEventListener('pointerenter', () => { clearTimeout(niyet); niyet = setTimeout(() => git(0), 220); });
-    serit.addEventListener('pointerleave', () => { clearTimeout(niyet); if (oran < 1 || anim.playbackRate !== 1) git(1); });
   });
 }
 

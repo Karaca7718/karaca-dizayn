@@ -635,9 +635,10 @@ body::before {
 .marquee__track svg { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--bej); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Hızı ve fareyle üstüne gelince yavaşlamayı js/main.js (setupSerit) ayarlar */
+  /* Hızı js/main.js (setupSerit) ayarlar */
   .marquee__track { animation: marquee var(--serit-sure, 48s) linear infinite; will-change: transform; }
-  html:not(.js) .marquee:hover .marquee__track { animation-play-state: paused; }
+  /* fare bandın üstündeyken anında durur, çekilince kaldığı yerden devam eder */
+  @media (hover: hover) { :is(.spot__band, .marquee):hover .marquee__track { animation-play-state: paused; } }
 }
 @media (prefers-reduced-motion: reduce) {
   .marquee { -webkit-mask-image: none; mask-image: none; }
